@@ -87,6 +87,10 @@ test("two people make one page, and it never says who picked what", async ({ pag
   await expect(page.locator('#strip [data-q="cost"]')).toHaveClass(/two/);
   await expect(page.locator('#strip [data-q="know"]')).toHaveClass(/one/);
 });
+test("a link sent in a chat does not say what it is about", async ({ page }) => {
+  await page.goto("./");
+  for (const p of ["og:title", "og:description"]) expect(await page.locator(`meta[property="${p}"]`).getAttribute("content")).not.toMatch(/ivf|fertil|dheer|baby|clinic/i);
+});
 test("ages, costs, dates and privacy all answer", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./#chance");

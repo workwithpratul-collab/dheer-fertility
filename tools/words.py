@@ -148,6 +148,8 @@ s.4 | Is Sunday possible for a first visit? | क्या पहली मु�
 t.home | Dheer Fertility: IVF and fertility care in Raipur | धीर फ़र्टिलिटी: रायपुर में आईवीएफ़ और प्रजनन इलाज
 d.home | Each of you picks what worries you, privately. You get one page of honest answers for both. A concept site in Hindi and English. | दोनों अपनी-अपनी चिंता चुपचाप चुनिए। दोनों के लिए सच्चे जवाबों का एक पेज बनेगा। हिन्दी और अंग्रेज़ी में नमूना साइट।
 leave.s | Leave | छोड़ें
+og.h | Six questions for the two of us | हम दोनों के लिए छह सवाल
+og.p | Open it when you have a quiet minute. | जब थोड़ा शांत समय हो, तब खोलिए।
 n.book | Book a visit | मुलाक़ात तय करें
 tag | Concept site | नमूना साइट
 h1 | IVF and fertility care in Raipur | रायपुर में आईवीएफ़ और प्रजनन इलाज
