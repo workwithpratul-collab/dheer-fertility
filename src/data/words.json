@@ -1,0 +1,858 @@
+{
+ "name": {
+  "en": "Dheer Fertility",
+  "hi": "धीर फ़र्टिलिटी"
+ },
+ "skip": {
+  "en": "Skip to the page",
+  "hi": "सीधे पेज पर जाएँ"
+ },
+ "menu": {
+  "en": "Menu",
+  "hi": "मेन्यू"
+ },
+ "close": {
+  "en": "Close",
+  "hi": "बंद करें"
+ },
+ "lang": {
+  "en": "हिन्दी",
+  "hi": "English"
+ },
+ "leave": {
+  "en": "Leave this page",
+  "hi": "यह पेज छोड़ें"
+ },
+ "leave.t": {
+  "en": "Opens a weather page instead and takes this one out of your Back button",
+  "hi": "इसकी जगह मौसम का पेज खुलेगा और पीछे जाने पर यह पेज नहीं दिखेगा"
+ },
+ "n.home": {
+  "en": "Start",
+  "hi": "शुरू"
+ },
+ "n.treat": {
+  "en": "Treatments",
+  "hi": "इलाज"
+ },
+ "n.team": {
+  "en": "Doctors",
+  "hi": "डॉक्टर"
+ },
+ "n.cost": {
+  "en": "All costs",
+  "hi": "सारे ख़र्च"
+ },
+ "n.visit": {
+  "en": "Your first visit",
+  "hi": "पहली मुलाक़ात"
+ },
+ "n.office": {
+  "en": "For the clinic",
+  "hi": "क्लिनिक के लिए"
+ },
+ "n.plain": {
+  "en": "The whole site as plain text",
+  "hi": "पूरी साइट सादे शब्दों में"
+ },
+ "concept": {
+  "en": "This is a concept. Dheer Fertility is not a real clinic. Doctors, prices and numbers are samples, nothing here is medical advice, and nothing you type is sent anywhere.",
+  "hi": "यह एक नमूना साइट है। धीर फ़र्टिलिटी असली क्लिनिक नहीं है। डॉक्टर, दाम और नंबर नमूने हैं, यहाँ कुछ भी डॉक्टरी सलाह नहीं है, और आपका लिखा कहीं नहीं भेजा जाता।"
+ },
+ "law": {
+  "en": "Finding out or choosing the sex of a baby before birth is a crime in India. This clinic does not do it, and will not discuss it.",
+  "hi": "जन्म से पहले बच्चे का लिंग जानना या चुनना भारत में अपराध है। यह क्लिनिक यह नहीं करता, और इस पर बात नहीं करेगा।"
+ },
+ "reg": {
+  "en": "ART Act registration: sample number, 0000",
+  "hi": "एआरटी अधिनियम पंजीकरण: नमूना नंबर, 0000"
+ },
+ "t.home": {
+  "en": "Dheer Fertility: IVF and fertility care in Raipur",
+  "hi": "धीर फ़र्टिलिटी: रायपुर में आईवीएफ़ और प्रजनन इलाज"
+ },
+ "d.home": {
+  "en": "Start with what worries you most. Honest chances, full costs, and how your samples are kept safe. A concept site in Hindi and English.",
+  "hi": "उस बात से शुरू करें जो सबसे ज़्यादा परेशान करती है। सच्ची संभावना, पूरा ख़र्च, और नमूनों की सुरक्षा। हिन्दी और अंग्रेज़ी में नमूना साइट।"
+ },
+ "h1": {
+  "en": "IVF and fertility care in Raipur, explained honestly",
+  "hi": "रायपुर में आईवीएफ़ और प्रजनन इलाज, ईमानदारी से समझाया हुआ"
+ },
+ "h.go": {
+  "en": "What is worrying you most?",
+  "hi": "आपको सबसे ज़्यादा क्या परेशान कर रहा है?"
+ },
+ "o.h": {
+  "en": "Pick one, and we begin there",
+  "hi": "एक चुनिए, हम वहीं से शुरू करेंगे"
+ },
+ "q.chance": {
+  "en": "Will it work?",
+  "hi": "क्या यह सफल होगा?"
+ },
+ "q.cost": {
+  "en": "What will it really cost?",
+  "hi": "असल में ख़र्च कितना होगा?"
+ },
+ "q.mix": {
+  "en": "Could our samples be mixed up?",
+  "hi": "क्या हमारे नमूने बदल सकते हैं?"
+ },
+ "q.fault": {
+  "en": "Whose fault is it?",
+  "hi": "कमी किसमें है?"
+ },
+ "q.days": {
+  "en": "How many days off work?",
+  "hi": "काम से कितनी छुट्टी?"
+ },
+ "q.know": {
+  "en": "Who will know?",
+  "hi": "किस-किस को पता चलेगा?"
+ },
+ "next": {
+  "en": "Next: {q}",
+  "hi": "आगे: {q}"
+ },
+ "c.h": {
+  "en": "Will it work?",
+  "hi": "क्या यह सफल होगा?"
+ },
+ "c.p": {
+  "en": "Nobody can promise you that. Here is what happened to every 100 embryos that were transferred, by the age of the woman.",
+  "hi": "इसका वादा कोई नहीं कर सकता। देखिए, महिला की उम्र के हिसाब से 100 भ्रूण ट्रांसफ़र में क्या हुआ।"
+ },
+ "c.a34": {
+  "en": "Age 18 to 34",
+  "hi": "उम्र 18 से 34"
+ },
+ "c.all": {
+  "en": "All ages",
+  "hi": "सभी उम्र"
+ },
+ "c.a44": {
+  "en": "Age 43 to 44",
+  "hi": "उम्र 43 से 44"
+ },
+ "c.out": {
+  "en": "{n} of 100 led to a birth",
+  "hi": "100 में से {n} में बच्चे का जन्म हुआ"
+ },
+ "c.src": {
+  "en": "National figures for the UK, 2024, using the woman’s own eggs. They are early figures and are not this clinic’s results.",
+  "hi": "यूके के राष्ट्रीय आँकड़े, 2024, महिला के अपने अंडों के साथ। ये शुरुआती आँकड़े हैं और इस क्लिनिक के नतीजे नहीं हैं।"
+ },
+ "c.link": {
+  "en": "Source: HFEA, the UK fertility regulator",
+  "hi": "स्रोत: एचएफ़ईए, यूके की प्रजनन नियामक संस्था"
+ },
+ "c.ask": {
+  "en": "Ask every clinic one thing: does your number count births, or only positive tests? Not every positive test ends in a birth.",
+  "hi": "हर क्लिनिक से एक बात पूछिए: आपका आँकड़ा जन्म गिनता है या सिर्फ़ पॉज़िटिव टेस्ट? हर पॉज़िटिव टेस्ट जन्म तक नहीं पहुँचता।"
+ },
+ "k.h": {
+  "en": "What will it really cost?",
+  "hi": "असल में ख़र्च कितना होगा?"
+ },
+ "k.p": {
+  "en": "This is the kind of quote most couples are shown first.",
+  "hi": "ज़्यादातर जोड़ों को पहले ऐसा ही अनुमान दिखाया जाता है।"
+ },
+ "k.title": {
+  "en": "One IVF cycle",
+  "hi": "आईवीएफ़ का एक चक्र"
+ },
+ "k.more": {
+  "en": "Show what is usually left out",
+  "hi": "जो अक्सर छूट जाता है, वह दिखाएँ"
+ },
+ "k.less": {
+  "en": "Back to the short quote",
+  "hi": "छोटा अनुमान फिर दिखाएँ"
+ },
+ "k.sum": {
+  "en": "With everything added",
+  "hi": "सब जोड़कर"
+ },
+ "k.sum0": {
+  "en": "The quote says",
+  "hi": "अनुमान में लिखा है"
+ },
+ "k.note": {
+  "en": "Sample prices for a concept. You get this page on paper, signed, before anything begins.",
+  "hi": "नमूना दाम। इलाज शुरू होने से पहले यह पन्ना आपको काग़ज़ पर, दस्तख़त के साथ मिलता है।"
+ },
+ "k.see": {
+  "en": "Every cost on one page",
+  "hi": "सारे ख़र्च एक पेज पर"
+ },
+ "i.base": {
+  "en": "Doctor, egg collection, lab and one transfer",
+  "hi": "डॉक्टर, अंडे निकालना, लैब और एक ट्रांसफ़र"
+ },
+ "i.meds": {
+  "en": "Injections and medicines",
+  "hi": "इंजेक्शन और दवाएँ"
+ },
+ "i.scans": {
+  "en": "Scans and blood tests",
+  "hi": "सोनोग्राफ़ी और ख़ून की जाँच"
+ },
+ "i.anaes": {
+  "en": "Anaesthetist and theatre",
+  "hi": "बेहोशी के डॉक्टर और ऑपरेशन थिएटर"
+ },
+ "i.icsi": {
+  "en": "ICSI, if sperm need help",
+  "hi": "आईसीएसआई, अगर शुक्राणु को मदद चाहिए"
+ },
+ "i.freeze": {
+  "en": "Freezing extra embryos, first year",
+  "hi": "बचे भ्रूण जमाना, पहला साल"
+ },
+ "i.fet": {
+  "en": "A later transfer of a frozen embryo",
+  "hi": "बाद में जमे भ्रूण का ट्रांसफ़र"
+ },
+ "to": {
+  "en": "{a} to {b}",
+  "hi": "{a} से {b}"
+ },
+ "some": {
+  "en": "Not everyone needs this",
+  "hi": "सबको ज़रूरी नहीं"
+ },
+ "m.h": {
+  "en": "Could our samples be mixed up?",
+  "hi": "क्या हमारे नमूने बदल सकते हैं?"
+ },
+ "m.p": {
+  "en": "Choose a mark that is yours. Then follow it through the lab.",
+  "hi": "अपना एक निशान चुनिए। फिर लैब में उसके साथ चलिए।"
+ },
+ "m.leaf": {
+  "en": "Leaf",
+  "hi": "पत्ती"
+ },
+ "m.moon": {
+  "en": "Moon",
+  "hi": "चाँद"
+ },
+ "m.boat": {
+  "en": "Boat",
+  "hi": "नाव"
+ },
+ "m.kite": {
+  "en": "Kite",
+  "hi": "पतंग"
+ },
+ "m.star": {
+  "en": "Star",
+  "hi": "तारा"
+ },
+ "m.drop": {
+  "en": "Drop",
+  "hi": "बूँद"
+ },
+ "m.sun": {
+  "en": "Sun",
+  "hi": "सूरज"
+ },
+ "m.bird": {
+  "en": "Bird",
+  "hi": "चिड़िया"
+ },
+ "l.tube": {
+  "en": "The tube",
+  "hi": "ट्यूब"
+ },
+ "l.tube.t": {
+  "en": "Your label goes on before the tube is used, and never afterwards.",
+  "hi": "लेबल ट्यूब इस्तेमाल होने से पहले लगता है, बाद में कभी नहीं।"
+ },
+ "l.dish": {
+  "en": "The dish",
+  "hi": "डिश"
+ },
+ "l.dish.t": {
+  "en": "Only one couple’s dish is ever open on the bench.",
+  "hi": "मेज़ पर एक समय में सिर्फ़ एक जोड़े की डिश खुलती है।"
+ },
+ "l.warm": {
+  "en": "The incubator",
+  "hi": "इनक्यूबेटर"
+ },
+ "l.warm.t": {
+  "en": "You get a chamber of your own. Nobody else’s door has to open for yours.",
+  "hi": "आपका अपना अलग ख़ाना होता है। आपके लिए किसी और का दरवाज़ा नहीं खुलता।"
+ },
+ "l.cold": {
+  "en": "The freezer",
+  "hi": "फ़्रीज़र"
+ },
+ "l.cold.t": {
+  "en": "The label is made for minus 196 degrees, so it cannot fall off or fade.",
+  "hi": "लेबल शून्य से 196 डिग्री नीचे के लिए बना है, इसलिए न गिरता है, न मिटता है।"
+ },
+ "l.bed": {
+  "en": "Back to you",
+  "hi": "वापस आप तक"
+ },
+ "l.bed.t": {
+  "en": "You read your own wristband aloud. It has to match before anything happens.",
+  "hi": "आप अपनी कलाई की पट्टी ख़ुद पढ़ती हैं। मिलान के बिना आगे कुछ नहीं होता।"
+ },
+ "l.two": {
+  "en": "Two people check it, and both sign",
+  "hi": "दो लोग जाँचते हैं, दोनों दस्तख़त करते हैं"
+ },
+ "l.next": {
+  "en": "Next place",
+  "hi": "अगली जगह"
+ },
+ "l.first": {
+  "en": "From the start",
+  "hi": "शुरू से"
+ },
+ "l.of": {
+  "en": "{n} of 5",
+  "hi": "5 में से {n}"
+ },
+ "l.wrong": {
+  "en": "Bring a wrong tube near",
+  "hi": "ग़लत ट्यूब पास लाएँ"
+ },
+ "l.right": {
+  "en": "Take it away",
+  "hi": "उसे हटाएँ"
+ },
+ "l.stop": {
+  "en": "Everything stops",
+  "hi": "सब रुक जाता है"
+ },
+ "l.stop.t": {
+  "en": "The marks do not match. Nothing is opened until two people agree which one is right, and it is written down.",
+  "hi": "निशान नहीं मिलते। जब तक दो लोग सही ट्यूब पर सहमत न हों और लिखा न जाए, कुछ नहीं खुलता।"
+ },
+ "m.why": {
+  "en": "You are not odd for asking. In a study of 408 patients, 9 in 10 were worried about this.",
+  "hi": "यह पूछना अजीब नहीं है। 408 मरीज़ों के एक अध्ययन में 10 में से 9 को यही चिंता थी।"
+ },
+ "m.link": {
+  "en": "Read the study",
+  "hi": "अध्ययन पढ़ें"
+ },
+ "f.h": {
+  "en": "Whose fault is it?",
+  "hi": "कमी किसमें है?"
+ },
+ "f.p": {
+  "en": "Nobody’s. The reason can be with her, with him, with both, or never found. So both of you are tested, in the same week.",
+  "hi": "किसी की नहीं। कारण महिला में, पुरुष में या दोनों में हो सकता है, और कभी-कभी पता ही नहीं चलता। इसलिए दोनों की जाँच होती है, एक ही हफ़्ते में।"
+ },
+ "f.her": {
+  "en": "Her tests",
+  "hi": "महिला की जाँच"
+ },
+ "f.him": {
+  "en": "His tests",
+  "hi": "पुरुष की जाँच"
+ },
+ "f.h1": {
+  "en": "A talk with the doctor",
+  "hi": "डॉक्टर से बातचीत"
+ },
+ "f.h2": {
+  "en": "Blood tests",
+  "hi": "ख़ून की जाँच"
+ },
+ "f.h3": {
+  "en": "A scan",
+  "hi": "सोनोग्राफ़ी"
+ },
+ "f.h4": {
+  "en": "A check that the tubes are open",
+  "hi": "नलियाँ खुली हैं या नहीं"
+ },
+ "f.m3": {
+  "en": "A semen test",
+  "hi": "वीर्य की जाँच"
+ },
+ "f.m4": {
+  "en": "The same test again, if the first is low",
+  "hi": "पहली कम आए तो वही जाँच फिर"
+ },
+ "f.fam": {
+  "en": "If your family asks, you may say: the doctor is testing us both.",
+  "hi": "परिवार पूछे तो कह सकते हैं: डॉक्टर हम दोनों की जाँच कर रहे हैं।"
+ },
+ "d.h": {
+  "en": "How many days off work?",
+  "hi": "काम से कितनी छुट्टी?"
+ },
+ "d.p": {
+  "en": "For most people: one whole day, one half day, and a few early mornings.",
+  "hi": "ज़्यादातर लोगों के लिए: एक पूरा दिन, एक आधा दिन, और कुछ सुबहें।"
+ },
+ "d.from": {
+  "en": "If it began on",
+  "hi": "अगर शुरुआत हो"
+ },
+ "d.scan": {
+  "en": "Scan, 30 minutes, early morning",
+  "hi": "सोनोग्राफ़ी, 30 मिनट, सुबह जल्दी"
+ },
+ "d.start": {
+  "en": "First scan and blood test, 1 hour",
+  "hi": "पहली सोनोग्राफ़ी और ख़ून की जाँच, 1 घंटा"
+ },
+ "d.egg": {
+  "en": "Egg collection, take the whole day",
+  "hi": "अंडे निकालना, पूरे दिन की छुट्टी"
+ },
+ "d.move": {
+  "en": "Transfer, half a day",
+  "hi": "ट्रांसफ़र, आधा दिन"
+ },
+ "d.test": {
+  "en": "Blood test for the result, 15 minutes",
+  "hi": "नतीजे के लिए ख़ून की जाँच, 15 मिनट"
+ },
+ "d.none": {
+  "en": "No visit",
+  "hi": "आना नहीं है"
+ },
+ "d.note": {
+  "en": "A usual plan. Your doctor sets the real dates from your scans, and they can move by a few days.",
+  "hi": "यह आम योजना है। असली तारीख़ें डॉक्टर आपकी जाँच देखकर तय करते हैं, और कुछ दिन आगे-पीछे हो सकती हैं।"
+ },
+ "d.sum": {
+  "en": "{n} visits in {w} weeks",
+  "hi": "{w} हफ़्तों में {n} बार आना"
+ },
+ "p.h": {
+  "en": "Who will know?",
+  "hi": "किस-किस को पता चलेगा?"
+ },
+ "p.p": {
+  "en": "Only the people you choose. Decide now how we may reach you.",
+  "hi": "सिर्फ़ वे, जिन्हें आप चुनें। तय कीजिए कि हम आपसे कैसे संपर्क करें।"
+ },
+ "p.open": {
+  "en": "Say who is calling",
+  "hi": "बताएँ कि कौन बोल रहा है"
+ },
+ "p.shut": {
+  "en": "Keep it private",
+  "hi": "निजी रखें"
+ },
+ "p.now": {
+  "en": "now",
+  "hi": "अभी"
+ },
+ "p.o.t": {
+  "en": "Dheer Fertility",
+  "hi": "धीर फ़र्टिलिटी"
+ },
+ "p.o.m": {
+  "en": "Your scan is tomorrow at 7:30 am.",
+  "hi": "आपकी सोनोग्राफ़ी कल सुबह 7:30 बजे है।"
+ },
+ "p.s.t": {
+  "en": "Reminder",
+  "hi": "याद दिलाना"
+ },
+ "p.s.m": {
+  "en": "Tomorrow, 7:30 am.",
+  "hi": "कल, सुबह 7:30 बजे।"
+ },
+ "p.1": {
+  "en": "Your file is opened only by your doctor, your nurse and the lab.",
+  "hi": "आपकी फ़ाइल सिर्फ़ आपके डॉक्टर, नर्स और लैब खोलते हैं।"
+ },
+ "p.2": {
+  "en": "If a relative rings, we do not say whether you are a patient.",
+  "hi": "कोई रिश्तेदार फ़ोन करे तो हम नहीं बताते कि आप यहाँ आते हैं या नहीं।"
+ },
+ "p.3": {
+  "en": "Bills and envelopes carry a plain name, with no picture.",
+  "hi": "बिल और लिफ़ाफ़े पर सादा नाम होता है, कोई तस्वीर नहीं।"
+ },
+ "a.h": {
+  "en": "Ask one question first",
+  "hi": "पहले एक सवाल पूछिए"
+ },
+ "a.p": {
+  "en": "You do not have to give your name.",
+  "hi": "नाम बताना ज़रूरी नहीं है।"
+ },
+ "a.q": {
+  "en": "Your question",
+  "hi": "आपका सवाल"
+ },
+ "a.ex": {
+  "en": "For example: we have tried for three years, what should we bring?",
+  "hi": "जैसे: हम तीन साल से कोशिश कर रहे हैं, साथ क्या लाएँ?"
+ },
+ "a.how": {
+  "en": "How should we answer?",
+  "hi": "हम जवाब कैसे दें?"
+ },
+ "a.wa": {
+  "en": "WhatsApp message",
+  "hi": "व्हाट्सऐप संदेश"
+ },
+ "a.call": {
+  "en": "Phone call",
+  "hi": "फ़ोन कॉल"
+ },
+ "a.when": {
+  "en": "When is it safe to call?",
+  "hi": "फ़ोन करना कब सुरक्षित है?"
+ },
+ "w.am": {
+  "en": "Morning, 9 to 12",
+  "hi": "सुबह, 9 से 12"
+ },
+ "w.pm": {
+  "en": "Afternoon, 12 to 4",
+  "hi": "दोपहर, 12 से 4"
+ },
+ "w.eve": {
+  "en": "Evening, 4 to 8",
+  "hi": "शाम, 4 से 8"
+ },
+ "a.num": {
+  "en": "Your phone number",
+  "hi": "आपका फ़ोन नंबर"
+ },
+ "a.priv": {
+  "en": "We will not say who is calling if someone else picks up.",
+  "hi": "कोई और फ़ोन उठाए तो हम नहीं बताएँगे कि कौन बोल रहा है।"
+ },
+ "a.send": {
+  "en": "Send my question",
+  "hi": "सवाल भेजें"
+ },
+ "a.e.q": {
+  "en": "Please write your question.",
+  "hi": "कृपया अपना सवाल लिखें।"
+ },
+ "a.e.num": {
+  "en": "Please write a 10-digit mobile number.",
+  "hi": "कृपया 10 अंकों का मोबाइल नंबर लिखें।"
+ },
+ "a.ok": {
+  "en": "We have your question",
+  "hi": "आपका सवाल मिल गया"
+ },
+ "a.ok.t": {
+  "en": "This is a concept, so it stays in this browser and nobody will contact you. In a real clinic a nurse would answer the same day.",
+  "hi": "यह नमूना साइट है, इसलिए सवाल इसी ब्राउज़र में रहेगा और कोई संपर्क नहीं करेगा। असली क्लिनिक में नर्स उसी दिन जवाब देती।"
+ },
+ "a.see": {
+  "en": "See what the clinic sees",
+  "hi": "देखें क्लिनिक को क्या दिखता है"
+ },
+ "t.treat": {
+  "en": "Treatments",
+  "hi": "इलाज"
+ },
+ "r.h": {
+  "en": "We start with the simplest thing that could work",
+  "hi": "हम उस सबसे आसान इलाज से शुरू करते हैं जो काम कर सकता है"
+ },
+ "r.p": {
+  "en": "IVF is not the first step for everyone.",
+  "hi": "आईवीएफ़ हर किसी के लिए पहला क़दम नहीं है।"
+ },
+ "r.1": {
+  "en": "Timing and tablets",
+  "hi": "सही समय और गोलियाँ"
+ },
+ "r.1.t": {
+  "en": "Tablets help an egg to grow, and scans show the best days. Often tried first when the tubes are open and the semen test is normal.",
+  "hi": "गोलियाँ अंडा बनने में मदद करती हैं और सोनोग्राफ़ी सही दिन बताती है। नलियाँ खुली हों और वीर्य की जाँच ठीक हो, तो अक्सर पहले यही।"
+ },
+ "r.2": {
+  "en": "IUI",
+  "hi": "आईयूआई"
+ },
+ "r.2.t": {
+  "en": "Washed sperm are placed in the womb on the right day. It takes a few minutes and you go home the same day.",
+  "hi": "सही दिन पर साफ़ किए शुक्राणु गर्भाशय में रखे जाते हैं। कुछ मिनट लगते हैं और उसी दिन घर जाते हैं।"
+ },
+ "r.3": {
+  "en": "IVF",
+  "hi": "आईवीएफ़"
+ },
+ "r.3.t": {
+  "en": "Eggs are collected, they meet the sperm in the lab, and one embryo is placed back a few days later.",
+  "hi": "अंडे निकाले जाते हैं, लैब में शुक्राणु से मिलते हैं, और कुछ दिन बाद एक भ्रूण वापस रखा जाता है।"
+ },
+ "r.4": {
+  "en": "ICSI",
+  "hi": "आईसीएसआई"
+ },
+ "r.4.t": {
+  "en": "One sperm is placed into each egg by hand. Used when sperm are few or slow, not for everyone.",
+  "hi": "हर अंडे में एक शुक्राणु हाथ से रखा जाता है। जब शुक्राणु कम या धीमे हों तब, सबके लिए नहीं।"
+ },
+ "r.5": {
+  "en": "Freezing",
+  "hi": "जमाकर रखना"
+ },
+ "r.5.t": {
+  "en": "Eggs, sperm or embryos kept for later, for example before cancer treatment.",
+  "hi": "अंडे, शुक्राणु या भ्रूण बाद के लिए रखना, जैसे कैंसर के इलाज से पहले।"
+ },
+ "r.not": {
+  "en": "What we do not offer",
+  "hi": "जो हम नहीं करते"
+ },
+ "r.not.t": {
+  "en": "Extra tests and treatments with no good proof that they help. If you are offered one elsewhere, ask us and we will say what is known.",
+  "hi": "ऐसी अतिरिक्त जाँच और इलाज जिनसे फ़ायदे का पक्का सबूत नहीं। कहीं और कहा जाए तो हमसे पूछिए, हम बताएँगे क्या पता है।"
+ },
+ "t.team": {
+  "en": "Doctors",
+  "hi": "डॉक्टर"
+ },
+ "e.h": {
+  "en": "You see the same doctor every time",
+  "hi": "हर बार वही डॉक्टर मिलेंगे"
+ },
+ "e.p": {
+  "en": "These are sample profiles. A real clinic shows real people, with registration numbers you can check.",
+  "hi": "ये नमूना परिचय हैं। असली क्लिनिक असली लोगों को दिखाता है, जाँचे जा सकने वाले पंजीकरण नंबर के साथ।"
+ },
+ "e.1": {
+  "en": "Fertility doctor",
+  "hi": "प्रजनन डॉक्टर"
+ },
+ "e.1.t": {
+  "en": "Plans your treatment, does your scans and your egg collection.",
+  "hi": "आपका इलाज तय करते हैं, सोनोग्राफ़ी और अंडे निकालना ख़ुद करते हैं।"
+ },
+ "e.2": {
+  "en": "Head of the lab",
+  "hi": "लैब प्रमुख"
+ },
+ "e.2.t": {
+  "en": "Cares for your embryos, and rings you herself with the news from the lab.",
+  "hi": "आपके भ्रूण की देखभाल करती हैं और लैब की ख़बर ख़ुद फ़ोन पर देती हैं।"
+ },
+ "e.3": {
+  "en": "Nurse",
+  "hi": "नर्स"
+ },
+ "e.3.t": {
+  "en": "Teaches you the injections, and answers the phone on Sundays too.",
+  "hi": "इंजेक्शन लगाना सिखाती हैं, और रविवार को भी फ़ोन उठाती हैं।"
+ },
+ "e.4": {
+  "en": "Counsellor",
+  "hi": "काउंसलर"
+ },
+ "e.4.t": {
+  "en": "Somebody to talk to, for one of you or both, whether or not it is working.",
+  "hi": "बात करने के लिए कोई, एक के लिए या दोनों के लिए, इलाज सफल हो रहा हो या नहीं।"
+ },
+ "e.reg": {
+  "en": "Registration number: shown here",
+  "hi": "पंजीकरण नंबर: यहाँ दिखेगा"
+ },
+ "e.ask": {
+  "en": "What to ask any fertility doctor",
+  "hi": "किसी भी प्रजनन डॉक्टर से क्या पूछें"
+ },
+ "e.q1": {
+  "en": "How many cycles did you do last year, and how many babies were born?",
+  "hi": "पिछले साल कितने चक्र किए, और कितने बच्चे हुए?"
+ },
+ "e.q2": {
+  "en": "Who will do my egg collection?",
+  "hi": "मेरे अंडे कौन निकालेगा?"
+ },
+ "e.q3": {
+  "en": "What would you do if it does not work?",
+  "hi": "सफल न हो तो आप क्या करेंगे?"
+ },
+ "t.cost": {
+  "en": "All costs",
+  "hi": "सारे ख़र्च"
+ },
+ "u.h": {
+  "en": "Every cost, before you begin",
+  "hi": "शुरू करने से पहले, हर ख़र्च"
+ },
+ "u.p": {
+  "en": "Tick what your doctor has suggested and see the whole sum.",
+  "hi": "डॉक्टर ने जो कहा है उस पर निशान लगाइए और पूरा जोड़ देखिए।"
+ },
+ "u.sum": {
+  "en": "Altogether",
+  "hi": "कुल"
+ },
+ "u.not": {
+  "en": "If it does not work",
+  "hi": "अगर सफल न हो"
+ },
+ "u.not.t": {
+  "en": "A second cycle costs the same as the first. If you have frozen embryos, you pay only for the later transfer.",
+  "hi": "दूसरा चक्र पहले जितना ही ख़र्च लेता है। जमे भ्रूण हों तो सिर्फ़ बाद के ट्रांसफ़र का ख़र्च लगता है।"
+ },
+ "u.stop": {
+  "en": "If you stop halfway",
+  "hi": "अगर बीच में रुकें"
+ },
+ "u.stop.t": {
+  "en": "You pay for what was done up to that day, and nothing more.",
+  "hi": "उस दिन तक जो हुआ उसका ही ख़र्च, और कुछ नहीं।"
+ },
+ "t.visit": {
+  "en": "Your first visit",
+  "hi": "पहली मुलाक़ात"
+ },
+ "v.h": {
+  "en": "An hour with the doctor, and nothing done to you",
+  "hi": "डॉक्टर के साथ एक घंटा, और उस दिन कोई इलाज नहीं"
+ },
+ "v.p": {
+  "en": "You talk, they listen, and you go home with a plan on paper.",
+  "hi": "आप बताते हैं, वे सुनते हैं, और आप काग़ज़ पर योजना लेकर घर जाते हैं।"
+ },
+ "v.1": {
+  "en": "Before you come",
+  "hi": "आने से पहले"
+ },
+ "v.1.t": {
+  "en": "Bring any old reports, even from other clinics. Come together if you can. One of you alone is fine too.",
+  "hi": "पुरानी रिपोर्ट लाएँ, दूसरे क्लिनिक की भी। हो सके तो साथ आएँ। अकेले आना भी ठीक है।"
+ },
+ "v.2": {
+  "en": "The first half hour",
+  "hi": "पहला आधा घंटा"
+ },
+ "v.2.t": {
+  "en": "Your story, at your pace. You may ask for a woman doctor or nurse in the room.",
+  "hi": "आपकी बात, आपकी गति से। आप कमरे में महिला डॉक्टर या नर्स माँग सकती हैं।"
+ },
+ "v.3": {
+  "en": "The second half hour",
+  "hi": "दूसरा आधा घंटा"
+ },
+ "v.3.t": {
+  "en": "Which tests are missing, what they cost, and what each answer would change.",
+  "hi": "कौन सी जाँच बाक़ी है, कितने की है, और हर जवाब से क्या बदलेगा।"
+ },
+ "v.4": {
+  "en": "Going home",
+  "hi": "घर जाते समय"
+ },
+ "v.4.t": {
+  "en": "The plan and the costs are on one sheet. Nobody asks you to decide that day.",
+  "hi": "योजना और ख़र्च एक पन्ने पर। उसी दिन फ़ैसला करने को कोई नहीं कहता।"
+ },
+ "v.fee": {
+  "en": "First visit: ₹800, sample price",
+  "hi": "पहली मुलाक़ात: ₹800, नमूना दाम"
+ },
+ "t.plain": {
+  "en": "Plain text",
+  "hi": "सादे शब्द"
+ },
+ "x.h": {
+  "en": "Dheer Fertility, in plain text",
+  "hi": "धीर फ़र्टिलिटी, सादे शब्दों में"
+ },
+ "t.office": {
+  "en": "Question desk",
+  "hi": "सवालों की मेज़"
+ },
+ "z.h": {
+  "en": "Who can be reached now",
+  "hi": "अभी किससे बात हो सकती है"
+ },
+ "z.p": {
+  "en": "Questions stay closed until somebody opens them, so nobody reads one over your shoulder.",
+  "hi": "सवाल तब तक बंद रहते हैं जब तक कोई खोले नहीं, ताकि पीछे से कोई पढ़ न ले।"
+ },
+ "z.open": {
+  "en": "Open the question",
+  "hi": "सवाल खोलें"
+ },
+ "z.shut": {
+  "en": "Close it",
+  "hi": "बंद करें"
+ },
+ "z.now": {
+  "en": "Safe to call now",
+  "hi": "अभी फ़ोन करना सुरक्षित है"
+ },
+ "z.later": {
+  "en": "Do not call now. {w}",
+  "hi": "अभी फ़ोन न करें। {w}"
+ },
+ "z.any": {
+  "en": "WhatsApp, any time",
+  "hi": "व्हाट्सऐप, कभी भी"
+ },
+ "z.ago": {
+  "en": "{n} hours ago",
+  "hi": "{n} घंटे पहले"
+ },
+ "z.just": {
+  "en": "Just now",
+  "hi": "अभी-अभी"
+ },
+ "z.priv": {
+  "en": "Do not say who is calling",
+  "hi": "यह न बताएँ कि कौन बोल रहा है"
+ },
+ "z.state": {
+  "en": "Where it stands",
+  "hi": "कहाँ तक पहुँचा"
+ },
+ "z.new": {
+  "en": "Not answered",
+  "hi": "जवाब नहीं दिया"
+ },
+ "z.done": {
+  "en": "Answered",
+  "hi": "जवाब दिया"
+ },
+ "z.visit": {
+  "en": "Visit booked",
+  "hi": "मुलाक़ात तय"
+ },
+ "z.note": {
+  "en": "Sample questions, plus anything you sent from the first page. It all stays in this browser.",
+  "hi": "नमूना सवाल, और जो आपने पहले पेज से भेजा। सब इसी ब्राउज़र में रहता है।"
+ },
+ "z.clear": {
+  "en": "Clear what I sent",
+  "hi": "मेरा भेजा हटाएँ"
+ },
+ "z.id": {
+  "en": "Question {n}",
+  "hi": "सवाल {n}"
+ },
+ "s.1": {
+  "en": "How long does one cycle take from start to finish?",
+  "hi": "एक चक्र शुरू से अंत तक कितने दिन का होता है?"
+ },
+ "s.2": {
+  "en": "Can my husband give the sample at home?",
+  "hi": "क्या मेरे पति घर से नमूना दे सकते हैं?"
+ },
+ "s.3": {
+  "en": "Do you have a payment plan?",
+  "hi": "क्या किस्तों में भुगतान हो सकता है?"
+ },
+ "s.4": {
+  "en": "Is Sunday possible for a first visit?",
+  "hi": "क्या पहली मुलाक़ात रविवार को हो सकती है?"
+ }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="%lang%">
+  <head>
+<!-- part head -->
+    <title>{{t.cost}} - {{name}}</title>
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/pages.css" />
+    <script type="module" src="/src/page.js"></script>
+  </head>
+  <body class="sums" data-up="%up%">
+<!-- part top -->
+    <main id="main">
+      <h1>{{u.h}}</h1>
+      <p class="lead">{{u.p}}</p>
+      <form id="costs"><ul class="prices">
+<!-- list prices -->
+      </ul>
+      <p class="total" aria-live="polite">{{u.sum}} <b id="sum"></b></p></form>
+      <p class="small">{{k.note}}</p>
+      <div class="two"><section><h2>{{u.not}}</h2><p>{{u.not.t}}</p></section><section><h2>{{u.stop}}</h2><p>{{u.stop.t}}</p></section></div>
+    </main>
+<!-- part end -->
+  </body>
+</html>
