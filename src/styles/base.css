@@ -10,7 +10,7 @@ html { font: 400 112.5%/1.5 Hind, "Nirmala UI", system-ui, sans-serif; color: va
 body { margin: 0; }
 h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; padding: 0; border: 0; min-width: 0; }
 h1, h2, h3 { font-family: var(--big); font-weight: 600; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; } :lang(hi):is(h1, h2, h3) { line-height: 1.3; letter-spacing: 0; }
-h2:focus:not(:focus-visible), h3:focus:not(:focus-visible) { outline: 0; }
+:is(h2, h3)[tabindex="-1"]:focus { outline: 0; box-shadow: none; }
 ul, ol { list-style: none; } b { font-weight: 600; } small { font-size: 0.85em; } [hidden] { display: none !important; }
 button, input, select, textarea { font: inherit; color: inherit; } button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
 img { display: block; max-width: 100%; height: auto; } a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }

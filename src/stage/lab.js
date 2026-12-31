@@ -18,12 +18,12 @@ function plate(canvas, frag, ratio, each) {
   if (!g) return null;
   const { gl, u } = g;
   ["A", "B", "C", "D", "S"].forEach((n, i) => gl.uniform1i(u(n), i));
-  const fit = { y: 0.5, zoom: 1 };
+  const fit = { y: 0.5, least: 0 }; // least: the share of the width that must stay in sight
   const lp = loop(
     canvas,
     (ms) => {
-      const a = canvas.width / canvas.height, h = (a > ratio ? ratio / a : 1) * fit.zoom, w = (h * a) / ratio;
-      gl.uniform4f(u("view"), 0.5, Math.max(h / 2, Math.min(1 - h / 2, fit.y)), w, h);
+      const a = canvas.width / canvas.height, h = Math.max(a > ratio ? ratio / a : 1, (fit.least * ratio) / a), w = (h * a) / ratio;
+      gl.uniform4f(u("view"), 0.5, h > 1 ? 0.5 : Math.max(h / 2, Math.min(1 - h / 2, fit.y)), w, h);
       gl.uniform1f(u("t"), (ms / 1000) % 900);
       each(g);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -86,14 +86,15 @@ export function makeWall(canvas, base, k) {
     }
   });
   if (!p) return null;
+  if (k === "d") p.fit.least = 0.94;
   const { gl, bind, load } = p, state = /** @type {WebGLTexture} */ (gl.createTexture());
   gl.activeTexture(gl.TEXTURE4);
   gl.bindTexture(gl.TEXTURE_2D, state);
   for (const q of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, q, gl.NEAREST);
   return {
     async start() {
-      bind(0, await load(`${base}wall-off-${k}.webp`, true));
-      bind(1, await load(`${base}wall-on-${k}.webp`, true));
+      bind(0, await load(`${base}wall-off-${k}.webp`, true, gl.MIRRORED_REPEAT));
+      bind(1, await load(`${base}wall-on-${k}.webp`, true, gl.MIRRORED_REPEAT));
       p.lp.begin();
     },
     /** @param {number[]} which */
