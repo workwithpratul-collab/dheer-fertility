@@ -198,11 +198,15 @@ wake.mix = () => {
     sign();
     void lab?.show(p).catch(flat);
   };
+  /** On a phone the picture must be in sight when it changes. */
+  const look = () => $(".scene", bench)?.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
   on.addEventListener("click", () => {
     at = (at + 1) % PLACES.length;
     place();
+    look();
   });
   bad.addEventListener("click", () => {
+    look();
     if (halt) return place();
     halt = true;
     clearTimeout(timer);

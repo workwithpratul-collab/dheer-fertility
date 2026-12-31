@@ -13,7 +13,7 @@
     </nav>
     <main id="main">
       <section class="view swing" id="pick" aria-labelledby="h1">
-        <picture class="back" aria-hidden="true"><source media="(max-width: 700px)" srcset="%up%art/swing-p.webp" /><img src="%up%art/swing-d.webp" alt="" width="2560" height="1440" fetchpriority="high" /></picture>
+        <picture class="back" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="%up%art/swing-p.webp" /><img src="%up%art/swing-d.webp" alt="" width="2560" height="1440" fetchpriority="high" /></picture>
         <div class="hung">
           <h1 id="h1">{{h1}} <span class="tag">{{tag}}</span></h1>
           <h2 id="ask-h" tabindex="-1" data-one="{{g.h}}" data-two="{{g2.h}}">{{g.h}}</h2>
@@ -26,7 +26,7 @@
         </div>
       </section>
       <section class="view swing" id="both" aria-labelledby="h-both">
-        <picture class="back" aria-hidden="true"><source media="(max-width: 700px)" srcset="%up%art/swing-p.webp" /><img src="%up%art/swing-d.webp" alt="" loading="lazy" width="2560" height="1440" /></picture>
+        <picture class="back" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="%up%art/swing-p.webp" /><img src="%up%art/swing-d.webp" alt="" loading="lazy" width="2560" height="1440" /></picture>
         <div class="hung"><p class="kin">{{j.h}}</p><h2 id="h-both" tabindex="-1"></h2><p id="both-one" class="also"></p>
           <p class="acts"><a class="go" id="begin" href="#chance">{{j.go}}</a> <button type="button" class="quiet" id="back">{{j.send}}</button></p></div>
       </section>
@@ -56,9 +56,9 @@
       </section>
       <section class="view lab" id="mix" aria-labelledby="h-mix">
         <div class="scene"><picture class="still" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="%up%lab/tube-p.webp" /><img src="%up%lab/tube-d.webp" alt="" loading="lazy" width="1920" height="1080" /></picture><canvas id="lab" aria-hidden="true"></canvas></div>
-        <div class="card"><div><h2 id="h-mix" tabindex="-1">{{m.h}}</h2><p>{{m.p}}</p><div class="marks" role="group" aria-label="{{m.p}}"><!-- list marks --></div></div>
+        <div class="card"><div class="own"><h2 id="h-mix" tabindex="-1">{{m.h}}</h2><p>{{m.p}}</p><div class="marks" role="group" aria-label="{{m.p}}"><!-- list marks --></div></div>
           <div class="say" id="say" aria-live="polite"><p class="of"></p><h3></h3><p class="it"></p><p class="two">{{l.two}}</p></div>
-          <div><p class="acts"><button type="button" class="go" id="on">{{l.next}}</button><button type="button" class="quiet" id="wrong">{{l.wrong}}</button></p>
+          <div class="do"><p class="acts"><button type="button" class="go" id="on">{{l.next}}</button><button type="button" class="quiet" id="wrong">{{l.wrong}}</button></p>
           <p class="small">{{m.why}} <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5010816">{{m.link}}</a></p>
           <p class="nextp"><a class="next" href="#us"></a></p></div></div>
       </section>
