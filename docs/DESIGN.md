@@ -1,6 +1,11 @@
 # Design
-Early light in a quiet room. Leaf green `#1f4a3a`, deep green `#12291f`, pale sky `#e9f0ec`, morning yellow `#f6dd9c`. Headlines in Laila, text in Hind, both with Hindi letters. Buttons are fully round and big enough for a thumb. Red-brown appears only when something is wrong or was left out.
 
-Each answer has its own shape: a wall of a hundred lights, a quote that writes itself longer, a label on its journey, two halves that meet, a calendar that fills, a locked phone.
+**Idea.** Two people, one page. Each picks what worries them, alone. The site joins the two without saying who picked what.
 
-Movement always answers a tap, except the one slow sunrise at the start. With reduced motion on, everything simply changes.
+- **Place.** One blue lime-washed wall in morning sun. A swing for two hangs in front of it, with two cushions, two glasses of tea and a shawl. Nobody is in the picture, because the two who matter are reading.
+- **Colours.** Wall blue, ink `#0e2438`, marigold `#f7a823` for one person and indigo `#26407a` for the other. Two overlapping dots mean both of you.
+- **Letters.** Tiro Devanagari Hindi for headlines, in both scripts. Hind for everything else.
+- **A hundred flowers.** Marigold where there was a birth, white jasmine where there was not. Two renders of the same strings, and each flower is cut from one or the other (`src/stage/garland.js`).
+- **The lab.** The couple's own label is printed on tubes, dishes and doors by `src/stage/lab.js`.
+- **Pictures.** All made in Blender: `tools/clinic/blue.py`. `python3 tools/art.py <renders>` turns them into `public/`.
+- **Movement.** Only as an answer to a tap. With reduced motion everything is instant.

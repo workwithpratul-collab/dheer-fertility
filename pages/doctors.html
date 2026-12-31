@@ -2,22 +2,21 @@
 <html lang="%lang%">
   <head>
 <!-- part head -->
-    <title>{{t.team}} - {{name}}</title>
-    <link rel="stylesheet" href="/src/styles/base.css" />
-    <link rel="stylesheet" href="/src/styles/pages.css" />
+    <title>{{t.team}} | {{name}}</title>
+    <meta name="description" content="{{e.p}}" />
     <script type="module" src="/src/page.js"></script>
   </head>
-  <body class="people" data-up="%up%">
+  <body class="inner" data-up="%up%">
 <!-- part top -->
     <main id="main">
-      <h1>{{e.h}}</h1>
-      <p class="lead">{{e.p}}</p>
+      <section class="first"><h1>{{e.h}}</h1><p>{{e.p}}</p></section>
       <ul class="folk">
 <!-- list people -->
       </ul>
-      <section class="not"><h2>{{e.ask}}</h2><ul>
+      <section class="part"><h2>{{e.ask}}</h2><ul class="lines">
 <!-- list asks -->
       </ul></section>
+<!-- part onward -->
     </main>
 <!-- part end -->
   </body>

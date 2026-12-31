@@ -2,20 +2,19 @@
 <html lang="%lang%">
   <head>
 <!-- part head -->
-    <title>{{t.treat}} - {{name}}</title>
-    <link rel="stylesheet" href="/src/styles/base.css" />
-    <link rel="stylesheet" href="/src/styles/pages.css" />
+    <title>{{t.treat}} | {{name}}</title>
+    <meta name="description" content="{{r.p}}" />
     <script type="module" src="/src/page.js"></script>
   </head>
-  <body class="ways" data-up="%up%">
+  <body class="inner" data-up="%up%">
 <!-- part top -->
     <main id="main">
-      <h1>{{r.h}}</h1>
-      <p class="lead">{{r.p}}</p>
+      <section class="first"><h1>{{r.h}}</h1><p>{{r.p}}</p></section>
       <ol class="stairs">
 <!-- list ways -->
       </ol>
-      <section class="not"><h2>{{r.not}}</h2><p>{{r.not.t}}</p></section>
+      <section class="part two"><div><h2>{{r.not}}</h2><p>{{r.not.t}}</p></div><div><h2>{{o.law}}</h2><p>{{o.law.t}} <a href="https://future.indiankanoon.org/doc/199591761/">{{o.law.l}}</a></p></div></section>
+<!-- part onward -->
     </main>
 <!-- part end -->
   </body>

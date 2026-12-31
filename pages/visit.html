@@ -2,20 +2,19 @@
 <html lang="%lang%">
   <head>
 <!-- part head -->
-    <title>{{t.visit}} - {{name}}</title>
-    <link rel="stylesheet" href="/src/styles/base.css" />
-    <link rel="stylesheet" href="/src/styles/pages.css" />
+    <title>{{t.visit}} | {{name}}</title>
+    <meta name="description" content="{{v.p}}" />
     <script type="module" src="/src/page.js"></script>
   </head>
-  <body class="first" data-up="%up%">
+  <body class="inner" data-up="%up%">
 <!-- part top -->
     <main id="main">
-      <div class="seat"><picture aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="%up%room/morning-p.webp" /><img src="%up%room/morning-d.webp" alt="" width="1920" height="1080" /></picture><h1>{{v.h}}</h1><p class="lead">{{v.p}}</p></div>
+      <section class="first"><h1>{{v.h}}</h1><p>{{v.p}}</p></section>
       <ol class="hour">
 <!-- list visit -->
       </ol>
-      <p class="fee">{{v.fee}}</p>
-      <p class="fee"><a class="go" href="%home%#ask">{{a.h}}</a></p>
+      <p class="part fee">{{v.fee}}</p>
+<!-- part onward -->
     </main>
 <!-- part end -->
   </body>

@@ -7,17 +7,13 @@ vec2 at(){ return view.xy + (vec2(v.x, 1. - v.y) - .5) * view.zw; } vec3 lin(vec
 `;
 const LAB = `${HEAD} uniform float change, alarm, dy;
 void main(){ vec2 p = at(); vec3 c = lin(texture(A, p).rgb); vec3 u = texture(B, p).rgb; if (u.b > .5) { vec4 k = texture(C, vec2(u.r, 1. - u.g)); c = mix(c, c * k.rgb * 1.02, k.a * smoothstep(.55, .98, u.b)); }
-  c = mix(lin(texture(D, p + vec2(0., dy)).rgb), c, change); float g = dot(c, vec3(.3, .6, .1)); c = mix(c, vec3(g * 1.25, g * .52, g * .30), alarm * .62); o = vec4(fin(c), 1.); }`;
-const WALL = `${HEAD} uniform sampler2D S; uniform vec4 grid; uniform float low;
-void main(){ vec2 p = at(); vec2 q = (p - vec2(.5, low)) * vec2(grid.z, grid.w) / .1; vec2 c = q + grid.xy * .5; vec2 i = floor(c); float a = 0., b = 0.;
-  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 j = i + vec2(x, y); if (j.x < 0. || j.y < 0. || j.x >= grid.x || j.y >= grid.y) continue; float d = length(c - j - .5), w = exp(-d * d * 7.); a += texelFetch(S, ivec2(j), 0).r * w; b += w; }
-  float k = a / max(b, .55); k = clamp(k, 0., 1.); vec3 off = lin(texture(A, p).rgb), on = lin(texture(B, p).rgb); o = vec4(fin(mix(off, on, k * k * (3. - 2. * k))), 1.); }`;
+  c = mix(lin(texture(D, p + vec2(0., dy)).rgb), c, change); float g = dot(c, vec3(.3, .6, .1)); c = mix(c, vec3(g * 1.30, g * .56, g * .36), alarm * .55); o = vec4(fin(c), 1.); }`;
 /** @param {HTMLCanvasElement} canvas @param {string} frag @param {number} ratio @param {(g:NonNullable<ReturnType<typeof open>>)=>void} each */
 function plate(canvas, frag, ratio, each) {
   const g = open(canvas, frag);
   if (!g) return null;
   const { gl, u } = g;
-  ["A", "B", "C", "D", "S"].forEach((n, i) => gl.uniform1i(u(n), i));
+  ["A", "B", "C", "D"].forEach((n, i) => gl.uniform1i(u(n), i));
   const fit = { y: 0.5, least: 0 }; // least: the share of the width that must stay in sight
   const lp = loop(
     canvas,
@@ -56,61 +52,6 @@ function mover(set, from = 0) {
     });
   };
 }
-/** A hundred lights in a wall. @param {HTMLCanvasElement} canvas @param {string} base @param {"d"|"p"} k */
-export function makeWall(canvas, base, k) {
-  const cols = k === "d" ? 20 : 10, rows = 100 / cols, ratio = k === "d" ? 16 / 9 : 1080 / 2200, wide = k === "d" ? 2.24 : 1.22;
-  const now = new Float32Array(100), to = new Float32Array(100), wait = new Float32Array(100), px = new Uint8Array(100);
-  let started = 0, dirty = true;
-  const p = plate(canvas, WALL, ratio, ({ gl, u }) => {
-    if (k === "p" && p) {
-      // on a short phone the lights move down until they clear the words above them
-      const h = Math.min(1, ratio / (canvas.width / canvas.height));
-      p.fit.y = Math.min(0.5, 0.247 + h / 2 - (152 / canvas.clientHeight) * h);
-    }
-    gl.uniform4f(u("grid"), cols, rows, wide, wide / ratio);
-    gl.uniform1f(u("low"), 0.5 - (k === "d" ? 0.03 : 0.13) / (wide / ratio));
-    const ms = performance.now() - started;
-    let busy = false;
-    for (let i = 0; i < 100; i++) {
-      if (calm()) now[i] = to[i];
-      else if (ms > wait[i] && Math.abs(now[i] - to[i]) > 0.002) now[i] += (to[i] - now[i]) * 0.11;
-      if (Math.abs(now[i] - to[i]) > 0.002) busy = true;
-      px[i] = Math.round(now[i] * 255);
-    }
-    if (busy || dirty) {
-      dirty = false;
-      gl.activeTexture(gl.TEXTURE4);
-      gl.bindTexture(gl.TEXTURE_2D, state);
-      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, cols, rows, 0, gl.RED, gl.UNSIGNED_BYTE, px);
-    }
-  });
-  if (!p) return null;
-  if (k === "d") p.fit.least = 0.94;
-  const { gl, bind, load } = p, state = /** @type {WebGLTexture} */ (gl.createTexture());
-  gl.activeTexture(gl.TEXTURE4);
-  gl.bindTexture(gl.TEXTURE_2D, state);
-  for (const q of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, q, gl.NEAREST);
-  return {
-    async start() {
-      bind(0, await load(`${base}wall-off-${k}.webp`, true, gl.MIRRORED_REPEAT));
-      bind(1, await load(`${base}wall-on-${k}.webp`, true, gl.MIRRORED_REPEAT));
-      p.lp.begin();
-    },
-    /** @param {number[]} which */
-    light(which) {
-      const on = new Set(which);
-      started = performance.now();
-      which.forEach((c, i) => (wait[c] = (i / which.length) * 1500));
-      for (let i = 0; i < 100; i++) {
-        to[i] = on.has(i) ? 1 : 0;
-        if (!to[i]) wait[i] = 0;
-      }
-      dirty = true;
-      p.lp.wake();
-    },
-  };
-}
 /** @typedef {keyof typeof PATHS} Mark */
 const SIGN = ["M6 60C60 0 70 40 40 125 90 60 100 90 92 115 120 70 140 80 165 100", "M8 120C30 0 62 20 48 120 80 40 110 40 96 115L165 75"];
 /** One label. On a tube everything stands in the middle, because the edges go round the back.
@@ -123,10 +64,10 @@ function draw(x, left, round, mark, no, signed) {
   x.save();
   x.translate(P.m[0], P.m[1]);
   x.scale(P.m[2], P.m[2]);
-  x.fillStyle = "#12482f";
+  x.fillStyle = "#26407a";
   x.fill(new Path2D(PATHS[mark]));
   x.restore();
-  x.fillStyle = "#10201a";
+  x.fillStyle = "#0e2438";
   x.textAlign = "center";
   x.font = `600 ${P.n[2]}px Hind, sans-serif`;
   x.fillText(no, P.n[0], P.n[1], round ? 230 : 440);
@@ -152,8 +93,8 @@ function draw(x, left, round, mark, no, signed) {
 export function makeLab(canvas, base, k) {
   const S = { change: 1, alarm: 0, was: 0.5 };
   // where the label stands in the wide pictures: a wide screen shows a band around it
-  const high = /** @type {Record<string, number>} */ (k === "d" ? { warm: 0.35, cold: 0.38, tube: 0.52, wrong: 0.52, dish: 0.52, bed: 0.54 } : {});
-  const p = plate(canvas, LAB, k === "d" ? 16 / 9 : 1.08, ({ gl, u }) => {
+  const high = /** @type {Record<string, number>} */ (k === "d" ? { warm: 0.4, cold: 0.38, tube: 0.52, wrong: 0.52, dish: 0.5, bed: 0.54 } : { warm: 0.42, cold: 0.5, tube: 0.52, wrong: 0.52, dish: 0.5, bed: 0.51 });
+  const p = plate(canvas, LAB, k === "d" ? 16 / 9 : 1080 / 2200, ({ gl, u }) => {
     gl.uniform1f(u("change"), S.change);
     gl.uniform1f(u("alarm"), S.alarm);
     gl.uniform1f(u("dy"), S.was - p2.fit.y);

@@ -2,7 +2,7 @@ import { order, safe, samples, total } from "./domain/clinic.js";
 import { $, $$, el, get, put } from "./ui/dom.js";
 import { leave } from "./ui/leave.js";
 import { menu } from "./ui/menu.js";
-import { num, t } from "./words.js";
+import { lang, num, t } from "./words.js";
 
 menu();
 leave();
@@ -15,6 +15,7 @@ if (costs) {
   costs.addEventListener("change", sum);
   sum();
 }
+const when = (/** @type {string} */ s) => { const [y, m, d] = s.split("-").map(Number); return new Intl.DateTimeFormat(lang === "hi" ? "hi-IN-u-nu-latn" : "en-IN", { weekday: "short", day: "numeric", month: "short" }).format(new Date(y, m - 1, d)); };
 const board = $("#leads");
 if (board) {
   const open = new Set();
@@ -37,7 +38,7 @@ if (board) {
       });
       return el("li", { class: `ticket${ok ? "" : " stop"}`, "data-id": a.id },
         el("div", {}, el("p", { class: "may" }, a.how === "wa" ? t("z.any") : ok ? t("z.now") : t("z.later", { w: t(`w.${a.when}`) })), ...(/** @type {any} */ (a).quiet === false ? [] : [el("p", {}, t("z.priv"))])),
-        el("div", {}, el("h2", {}, name), el("p", {}, h ? t("z.ago", { n: h }) : t("z.just")), ...(open.has(a.id) ? [el("p", { class: "read" }, a.key ? t(a.key) : a.q), el("p", {}, a.num)] : []), b),
+        el("div", {}, el("h2", {}, name), el("p", {}, h ? t("z.ago", { n: h }) : t("z.just")), ...(a.day ? [el("p", { class: "come" }, t("z.at", { d: when(a.day), w: t(`w.${a.slot}`) }))] : []), ...(open.has(a.id) ? [el("p", { class: "read" }, a.key ? t(a.key) : a.q || t("z.noq")), el("p", {}, a.num)] : []), b),
         pick);
     }));
   };

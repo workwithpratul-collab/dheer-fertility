@@ -1,13 +1,14 @@
     <a class="skip" href="#main">{{skip}}</a>
     <header class="top">
-      <a class="name" href="%home%" data-me="home">{{name}}</a>
-      <button type="button" class="open-menu" aria-expanded="false" aria-controls="menu" data-open="{{menu}}" data-close="{{close}}">{{menu}}</button>
+      <a class="name" href="%home%"><svg viewBox="0 0 44 28" aria-hidden="true"><circle cx="15" cy="14" r="12" fill="#f7a823"/><circle cx="29" cy="14" r="12" fill="#26407a" fill-opacity=".86"/></svg><span>{{name}}</span></a>
       <nav id="menu" aria-label="{{menu}}">
         <a href="%home%treatments/" data-me="treatments">{{n.treat}}</a>
         <a href="%home%doctors/" data-me="doctors">{{n.team}}</a>
         <a href="%home%costs/" data-me="costs">{{n.cost}}</a>
         <a href="%home%visit/" data-me="visit">{{n.visit}}</a>
         <a class="lang" href="%other%" hreflang="%otherlang%" lang="%otherlang%">{{lang}}</a>
+        <a class="go" href="%home%#book">{{n.book}}</a>
       </nav>
+      <button type="button" class="leave" title="{{leave.t}}">{{leave.s}}<span class="hide"> {{leave.t}}</span></button>
+      <button type="button" class="open-menu" aria-expanded="false" aria-controls="menu" data-open="{{menu}}" data-close="{{close}}">{{menu}}</button>
     </header>
-    <button type="button" class="leave" title="{{leave.t}}">{{leave}}</button>

@@ -2,22 +2,20 @@
 <html lang="%lang%">
   <head>
 <!-- part head -->
-    <title>{{t.cost}} - {{name}}</title>
-    <link rel="stylesheet" href="/src/styles/base.css" />
-    <link rel="stylesheet" href="/src/styles/pages.css" />
+    <title>{{t.cost}} | {{name}}</title>
+    <meta name="description" content="{{u.p}}" />
     <script type="module" src="/src/page.js"></script>
   </head>
-  <body class="sums" data-up="%up%">
+  <body class="inner" data-up="%up%">
 <!-- part top -->
     <main id="main">
-      <h1>{{u.h}}</h1>
-      <p class="lead">{{u.p}}</p>
-      <form id="costs"><ul class="prices">
+      <section class="first"><h1>{{u.h}}</h1><p>{{u.p}}</p></section>
+      <form id="costs" class="part"><ul class="prices">
 <!-- list prices -->
       </ul>
-      <p class="total" aria-live="polite">{{u.sum}} <b id="sum"></b></p></form>
-      <p class="small">{{k.note}}</p>
-      <div class="two"><section><h2>{{u.not}}</h2><p>{{u.not.t}}</p></section><section><h2>{{u.stop}}</h2><p>{{u.stop.t}}</p></section></div>
+      <p class="total" aria-live="polite"><span>{{u.sum}}</span> <b id="sum"></b></p><p class="small">{{k.note}}</p></form>
+      <section class="part two"><div><h2>{{u.not}}</h2><p>{{u.not.t}}</p></div><div><h2>{{u.stop}}</h2><p>{{u.stop.t}}</p></div></section>
+<!-- part onward -->
     </main>
 <!-- part end -->
   </body>

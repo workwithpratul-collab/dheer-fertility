@@ -1,7 +1,16 @@
 // Facts and rules of the clinic. No page access, always tested. Prices are samples in rupees. Medical lines need a doctor's approval.
-/** Births out of 100 embryos transferred. HFEA, Fertility treatment 2024: trends and figures (preliminary), own eggs. */
-export const CHANCE = { a34: 38, all: 30, a44: 8 };
-export const HFEA = "https://www.hfea.gov.uk/about-us/publications/research-and-data/fertility-treatment-2024-trends-and-figures";
+/** Births out of 100 embryos transferred. HFEA, Fertility treatment 2022: preliminary trends and figures. Fresh transfers, own eggs. All five from one table, so they can be compared. */
+export const CHANCE = { a34: 35, a37: 26, a39: 18, a42: 10, a44: 5 };
+export const HFEA = "https://www.hfea.gov.uk/about-us/publications/research-and-data/fertility-treatment-2022-preliminary-trends-and-figures/";
+export const LAW = "https://future.indiankanoon.org/doc/199591761/";
+/** The six worries, always in this order. Their numbers travel in links, so never reorder them. */
+export const QS = /** @type {const} */ (["chance", "cost", "mix", "us", "days", "know"]);
+/** @param {string[]} L @returns {string} */
+export const pack = (L) => QS.map((q, i) => (L.includes(q) ? String(i + 1) : "")).join("");
+/** @param {string|null|undefined} s @returns {string[]} */
+export const unpack = (s) => QS.filter((_, i) => (s ?? "").includes(String(i + 1)));
+/** Two people's worries as one page: what they share, and what only one of them picked, without saying who. @param {string[]} a @param {string[]} b */
+export const join = (a, b) => ({ both: QS.filter((q) => a.includes(q) && b.includes(q)), one: QS.filter((q) => a.includes(q) !== b.includes(q)) });
 export const STUDY = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5010816";
 /** In the order a couple meets them. `some`: only for some couples. */
 export const COSTS = {
@@ -22,11 +31,17 @@ export const PLACES = ["tube", "dish", "warm", "cold", "bed"];
 export const DAYS = [{ d: 1, k: "start" }, { d: 6, k: "scan" }, { d: 8, k: "scan" }, { d: 10, k: "scan" }, { d: 12, k: "scan" }, { d: 14, k: "egg" }, { d: 19, k: "move" }, { d: 33, k: "test" }];
 /** @param {Date} from @returns {{date:Date, k:string|null}[]} every day of the plan, with what happens on it */
 export function plan(from) {
-  const n = DAYS[DAYS.length - 1].d;
+  const n = DAYS[DAYS.length - 1].d + 1;
   return Array.from({ length: n }, (_, i) => {
     const date = new Date(from);
     date.setDate(date.getDate() + i);
-    return { date, k: DAYS.find((x) => x.d === i + 1)?.k ?? null };
+    return { date, k: /** @type {string|null} */ (null) };
+  }).map((x, i, P) => {
+    // eggs and embryos cannot wait for Monday, everything else can
+    const here = DAYS.find((q) => q.d === i + 1), before = DAYS.find((q) => q.d === i), waits = (/** @type {string} */ k) => k !== "egg" && k !== "move";
+    if (x.date.getDay() === 0) return { ...x, k: here && !waits(here.k) ? here.k : null };
+    if (i && P[i - 1].date.getDay() === 0 && before && waits(before.k)) return { ...x, k: before.k };
+    return { ...x, k: here?.k ?? null };
   });
 }
 /** Which lights come on: spread out, and the same ones each time for a number. @param {number} n */
@@ -40,13 +55,22 @@ export function lights(n) {
   }
   return L.slice(0, n);
 }
+/** The next days somebody can come: never today, never a Sunday. @param {Date} now */
+export function days(now, n = 6) {
+  /** @type {Date[]} */
+  const L = [];
+  for (let i = 1; L.length < n; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    if (d.getDay()) L.push(d);
+  }
+  return L;
+}
 export const SLOTS = { am: [9, 12], pm: [12, 16], eve: [16, 20] };
-/** @typedef {{id:string, q:string, key?:string, how:"wa"|"call", when:keyof typeof SLOTS, num:string, at:number, state:"new"|"done"|"visit"}} Ask */
-/** @param {{q:string, num:string}} f */
+/** @typedef {{id:string, q:string, key?:string, how:"wa"|"call", when:keyof typeof SLOTS, day?:string, slot?:keyof typeof SLOTS, num:string, at:number, state:"new"|"done"|"visit"}} Ask */
+/** @param {{num:string}} f */
 export function check(f) {
   /** @type {Record<string, true>} */
   const e = {};
-  if (f.q.trim().length < 4) e.q = true;
   if (!/^[6-9]\d{9}$/.test(f.num.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""))) e.num = true;
   return e;
 }

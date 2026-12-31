@@ -39,10 +39,10 @@ for (const f of files)
 const MB = 1024 * 1024;
 const budgets = [
   // what a phone needs for its first screen
-  ["public/room/morning-p.webp", 0.2 * MB],
-  ["public/room/dawn-p.webp", 0.12 * MB],
+  ["public/art/swing-p.webp", 0.2 * MB],
+  ["public/art/swing-d.webp", 0.4 * MB],
   ["src/fonts", 0.24 * MB],
-  ["public", 5 * MB],
+  ["public", 6 * MB],
 ];
 for (const [dir, max] of budgets) {
   if (!existsSync(dir)) continue;
@@ -52,7 +52,7 @@ for (const [dir, max] of budgets) {
 }
 
 
-for (const k of ["d", "p"]) for (const f of ["room/dawn", "room/morning", "lab/wall-on", "lab/wall-off", ...["tube", "wrong", "dish", "warm", "cold", "bed"].flatMap((n) => [`lab/${n}`, `lab/label-${n}`])]) if (!existsSync(`public/${f}-${k}.webp`)) problems.push(`Missing picture ${f}-${k}`);
+for (const k of ["d", "p"]) for (const f of ["art/swing", "art/flowers-0", "art/flowers-1", ...["tube", "wrong", "dish", "warm", "cold", "bed"].flatMap((n) => [`lab/${n}`, `lab/label-${n}`])]) if (!existsSync(`public/${f}-${k}.webp`)) problems.push(`Missing picture ${f}-${k}`);
 if (!readFileSync("pages/parts/end.html", "utf8").includes("{{law}}")) problems.push("The notice about choosing the sex of a baby is gone");
 if (!readFileSync("pages/parts/end.html", "utf8").includes("{{concept}}")) problems.push("The concept label is gone");
 for (const f of readdirSync("pages").filter((f) => f.endsWith(".html"))) if (!readFileSync(`pages/${f}`, "utf8").includes("<!-- part end -->")) problems.push(`${f} has no concept label`);

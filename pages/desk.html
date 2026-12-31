@@ -2,18 +2,16 @@
 <html lang="%lang%">
   <head>
 <!-- part head -->
-    <title>{{t.office}} - {{name}}</title>
-    <link rel="stylesheet" href="/src/styles/base.css" />
-    <link rel="stylesheet" href="/src/styles/pages.css" />
+    <title>{{t.office}} | {{name}}</title>
+    <meta name="description" content="{{z.p}}" />
     <script type="module" src="/src/page.js"></script>
   </head>
-  <body class="desk" data-up="%up%">
+  <body class="inner" data-up="%up%">
 <!-- part top -->
     <main id="main">
-      <h1>{{z.h}}</h1>
-      <p class="lead">{{z.p}}</p>
-      <ul class="leads" id="leads"></ul>
-      <p class="small">{{z.note}} <button type="button" class="linky" id="clear">{{z.clear}}</button></p>
+      <section class="first"><h1>{{z.h}}</h1><p>{{z.p}}</p></section>
+      <ul class="part leads" id="leads"></ul>
+      <p class="part small">{{z.note}} <button type="button" class="linky" id="clear">{{z.clear}}</button></p>
     </main>
 <!-- part end -->
   </body>
