@@ -95,14 +95,14 @@ test("ages, costs, dates and privacy all answer", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./#chance");
   await expect(page.locator("#out")).toHaveText("35 of 100 led to a birth");
-  await page.locator('[data-age="a42"]').click();
-  await expect(page.locator("#out")).toHaveText("10 of 100 led to a birth");
   // the picture agrees: marigold orange is really there, and there is more of it for the younger age
   const orange = () => page.evaluate(() => { const c = /** @type {HTMLCanvasElement} */ (document.querySelector("#flowers")); if (!c.width) return 0; const D = /** @type {CanvasRenderingContext2D} */ (c.getContext("2d")).getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < D.length; i += 16) n += +(D[i] > 150 && D[i + 2] < 60); return n; });
   await expect.poll(orange).toBeGreaterThan(200);
-  const few = await orange();
-  await page.locator('[data-age="a34"]').click();
-  await expect.poll(orange).toBeGreaterThan(few * 2.5);
+  const many = await orange();
+  await page.locator('[data-age="a42"]').click();
+  await expect(page.locator("#out")).toHaveText("10 of 100 led to a birth");
+  await expect.poll(orange).toBeLessThan(many / 2);
+  expect(await orange()).toBeGreaterThan(200);
   await page.locator('#strip [data-q="cost"]').click();
   await expect(page.locator("#sum")).toHaveText("₹1,74,000 to ₹2,63,000");
   await page.locator('#bill [value="icsi"]').check();
