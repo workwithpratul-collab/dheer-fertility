@@ -65,7 +65,7 @@ export function makeWall(canvas, base, k) {
     if (k === "p" && p) {
       // on a short phone the lights move down until they clear the words above them
       const h = Math.min(1, ratio / (canvas.width / canvas.height));
-      p.fit.y = Math.min(0.5, 0.247 + h / 2 - (176 / canvas.clientHeight) * h);
+      p.fit.y = Math.min(0.5, 0.247 + h / 2 - (152 / canvas.clientHeight) * h);
     }
     gl.uniform4f(u("grid"), cols, rows, wide, wide / ratio);
     gl.uniform1f(u("low"), 0.5 - (k === "d" ? 0.03 : 0.13) / (wide / ratio));
