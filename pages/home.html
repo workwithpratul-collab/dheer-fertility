@@ -9,8 +9,8 @@
     <meta name="description" content="{{d.home}}" />
     <link rel="icon" href="%up%icon.svg" type="image/svg+xml" />
     <link vite-ignore rel="alternate" hreflang="%otherlang%" href="%other%" />
-    <link rel="preload" as="image" href="%up%art/couple-p.webp" media="(max-aspect-ratio: 1/1)" />
-    <link rel="preload" as="image" href="%up%art/couple-d.webp" media="(min-aspect-ratio: 1/1)" />
+    <link rel="preload" as="image" href="%up%art/couple-p.webp" media="(max-aspect-ratio: 4/5)" />
+    <link rel="preload" as="image" href="%up%art/couple-d.webp" media="(min-aspect-ratio: 4/5)" />
     <link rel="stylesheet" href="/src/styles/home.css" />
     <meta property="og:title" content="{{og.h}}" />
     <meta property="og:description" content="{{og.p}}" />
@@ -40,7 +40,7 @@
     </header>
     <main id="main">
       <section class="hero" id="hero">
-        <div class="shot"><picture><source media="(max-aspect-ratio: 1/1)" srcset="%up%art/couple-p.webp" /><img src="%up%art/couple-d.webp" alt="" width="1672" height="941" fetchpriority="high" /></picture></div>
+        <div class="shot"><picture><source media="(max-aspect-ratio: 4/5)" srcset="%up%art/couple-p.webp" /><img src="%up%art/couple-d.webp" alt="" width="1672" height="941" fetchpriority="high" /></picture></div>
         <div class="say">
           <h1 class="rise">{{h.1}}</h1>
           <p class="lead up">{{h.p}}</p>
@@ -136,7 +136,7 @@
       </section>
 
       <section class="book" id="book" aria-labelledby="h-book">
-        <div class="shot"><picture><source media="(max-aspect-ratio: 1/1)" srcset="%up%art/baby-p.webp" /><img src="%up%art/baby-d.webp" alt="" loading="lazy" width="1672" height="941" /></picture></div>
+        <div class="shot"><picture><source media="(max-aspect-ratio: 4/5)" srcset="%up%art/baby-p.webp" /><img src="%up%art/baby-d.webp" alt="" loading="lazy" width="1672" height="941" /></picture></div>
         <div class="in"><h2 class="rise" id="h-book" tabindex="-1">{{f.h}}</h2><p class="up">{{f.p}}</p>
           <form id="form" novalidate>
             <fieldset><legend>{{f.day}}</legend><div class="row" id="days"></div></fieldset>

@@ -6,14 +6,14 @@ in vec2 a; out vec2 v; void main(){ v = a; gl_Position = vec4(a, 0., 1.); }`;
 const FRAG = `#version 300 es
 precision highp float;
 in vec2 v; out vec4 o;
-uniform vec2 R; uniform float T, Z, ZA, K, GL; uniform vec2 M; uniform vec4 S[${N}]; uniform float H[${N}];
+uniform vec2 R; uniform float T, Z, ZA, K, GL; uniform int C; uniform vec2 M; uniform vec4 S[${N}]; uniform float H[${N}];
 mat3 rot; 
 float smin(float a, float b, float k){ float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h*h*h*k/6.; }
 float h31(vec3 p){ p = fract(p*.3183099 + .1); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f);
   return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z); }
-float map(vec3 p){ float d = 9.; for(int i=0;i<${N};i++){ if(S[i].w < .01) continue; d = smin(d, length(p-S[i].xyz)-S[i].w, K); } return d; }
-float tint(vec3 p){ float s = 0., w = 0.; for(int i=0;i<${N};i++){ if(S[i].w < .01) continue; float q = exp(-7.*(length(p-S[i].xyz)-S[i].w)); s += q*H[i]; w += q; } return s/max(w,1e-4); }
+float map(vec3 p){ float d = 9.; for(int i=0;i<C;i++){ d = smin(d, length(p-S[i].xyz)-S[i].w, K); } return d; }
+float tint(vec3 p){ float s = 0., w = 0.; for(int i=0;i<C;i++){ float q = exp(-7.*(length(p-S[i].xyz)-S[i].w)); s += q*H[i]; w += q; } return s/max(w,1e-4); }
 vec3 nor(vec3 p){ vec2 e = vec2(.004,-.004); return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx)); }
 void main(){
   vec2 uv = v * R / min(R.x, R.y);
@@ -23,8 +23,9 @@ void main(){
   rot = mat3(cy,0,-sy, 0,1,0, sy,0,cy) * mat3(1,0,0, 0,cx,sx, 0,-sx,cx);
   ro = rot*ro; rd = rot*rd;
   vec3 L = rot*normalize(vec3(-.55,.75,.6)), B = rot*normalize(vec3(.7,-.15,-.75));
-  float halo = 0., t = 3.0, d = 1.; bool hit = false;
-  for(int i=0;i<56;i++){ vec3 p = ro+rd*t; d = map(p); halo += .012/(.03+max(d,0.)*max(d,0.)*9.); if(d<.0025){ hit = true; break; } t += d*.9; if(t>6.6) break; }
+  float bb = dot(ro,rd), near = length(ro+rd*-bb), halo = 0., t = max(0.,-bb-1.4), d = 1.; bool hit = false;
+  if(near < 1.42) for(int i=0;i<40;i++){ vec3 p = ro+rd*t; d = map(p); halo += .012/(.03+max(d,0.)*max(d,0.)*9.); if(d<.0025){ hit = true; break; } t += d*.9; if(t>-bb+1.4) break; }
+  halo *= smoothstep(1.42,1.1,near);
   col += vec3(.95,.58,.16)*max(halo-.16,0.)*.06*GL;
   if(hit){
     vec3 p = ro+rd*t, n = nor(p); float g = noise(p*26.)*.6+noise(p*58.)*.4, wide = noise(p*5.+3.);
@@ -87,13 +88,14 @@ export function makeCell(canvas) {
   const at = gl.getAttribLocation(pr, "a");
   gl.enableVertexAttribArray(at);
   gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-  const U = Object.fromEntries(["R", "T", "Z", "ZA", "K", "GL", "M", "S", "H"].map((n) => [n, gl.getUniformLocation(pr, n)]));
+  const U = Object.fromEntries(["R", "T", "Z", "ZA", "K", "GL", "M", "S", "H", "C"].map((n) => [n, gl.getUniformLocation(pr, n)]));
   // x y z r warm, where it is and how fast it moves: soft springs, so a cell wobbles when it divides
   const now = new Float32Array(N * 5), go = new Float32Array(N * 5), all = [1, 0, 0.1, 0.7], S = new Float32Array(N * 4), H = new Float32Array(N);
   let step = 0, since = 0, last = 0, mx = 0, my = 0, rx = 0, ry = 0, first = true;
   const look = (/** @type {number} */ ms) => (step === 4 && !calm() ? SPLIT[Math.min(3, Math.floor((ms - since) / 950))] : LOOKS[step]);
   const draw = (/** @type {number} */ ms) => {
     const dt = Math.min(0.033, Math.max(0.001, (ms - last) / 1000)), t = calm() ? 2 : ms / 1000, w = look(ms), jump = first || calm() || location.search.includes("probe");
+    let used = 1;
     last = ms;
     first = false;
     for (let i = 0; i < N; i++) {
@@ -110,7 +112,9 @@ export function makeCell(canvas) {
       const b = now[i * 5 + 3], sway = calm() ? 0 : 0.022;
       S.set([now[i * 5] + Math.sin(t * 0.9 + i * 1.7) * sway, now[i * 5 + 1] + Math.cos(t * 0.8 + i * 2.3) * sway, now[i * 5 + 2], Math.max(0, b * (1 + Math.sin(t * 1.3 + i) * 0.012))], i * 4);
       H[i] = now[i * 5 + 4];
+      if (S[i * 4 + 3] > 0.01) used = i + 1;
     }
+    gl.uniform1i(U.C, used);
     [w.z, w.za, w.k, w.g].forEach((x, i) => (all[i] += (x - all[i]) * (jump ? 1 : 1 - Math.exp(-dt * 4))));
     rx += (mx - rx) * 0.05;
     ry += (my - ry) * 0.05;
