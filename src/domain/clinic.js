@@ -2,6 +2,8 @@
 /** Births out of 100 embryos transferred. HFEA, Fertility treatment 2022: preliminary trends and figures. Fresh transfers, own eggs. All five from one table, so they can be compared. */
 export const CHANCE = { a34: 35, a37: 26, a39: 18, a42: 10, a44: 5 };
 export const HFEA = "https://www.hfea.gov.uk/about-us/publications/research-and-data/fertility-treatment-2022-preliminary-trends-and-figures/";
+/** The four worries two people can lay side by side on the home page. */
+export const WORRIES = ["chance", "cost", "us", "know"];
 export const LAW = "https://future.indiankanoon.org/doc/199591761/";
 /** The six worries, always in this order. Their numbers travel in links, so never reorder them. */
 export const QS = /** @type {const} */ (["chance", "cost", "mix", "us", "days", "know"]);

@@ -15,6 +15,7 @@ const walk = (dir) =>
       ".git",
       "dist",
       "open",
+      "later",
       "media-raw",
       "test-results",
       "playwright-report",
@@ -39,8 +40,8 @@ for (const f of files)
 const MB = 1024 * 1024;
 const budgets = [
   // what a phone needs for its first screen
-  ["public/art/swing-p.webp", 0.2 * MB],
-  ["public/art/swing-d.webp", 0.4 * MB],
+  ["public/art/couple-p.webp", 0.2 * MB],
+  ["public/art/couple-d.webp", 0.4 * MB],
   ["src/fonts", 0.24 * MB],
   ["public", 6 * MB],
 ];
@@ -52,10 +53,8 @@ for (const [dir, max] of budgets) {
 }
 
 
-for (const k of ["d", "p"]) for (const f of ["art/swing", "art/flowers-0", "art/flowers-1", ...["tube", "wrong", "dish", "warm", "cold", "bed"].flatMap((n) => [`lab/${n}`, `lab/label-${n}`])]) if (!existsSync(`public/${f}-${k}.webp`)) problems.push(`Missing picture ${f}-${k}`);
-if (!readFileSync("pages/parts/end.html", "utf8").includes("{{law}}")) problems.push("The notice about choosing the sex of a baby is gone");
-if (!readFileSync("pages/parts/end.html", "utf8").includes("{{concept}}")) problems.push("The concept label is gone");
-for (const f of readdirSync("pages").filter((f) => f.endsWith(".html"))) if (!readFileSync(`pages/${f}`, "utf8").includes("<!-- part end -->")) problems.push(`${f} has no concept label`);
+for (const f of ["couple-d", "couple-p", "baby-d", "baby-p", "talk", "lab", "wall-0-d", "wall-1-d", "wall-0-p", "wall-1-p", "p-doctor", "p-lab", ...["first", "pair", "lab", "scope", "him", "cold"].map((c) => `c-${c}`)]) if (!existsSync(`public/art/${f}.webp`)) problems.push(`Missing picture ${f}`);
+for (const f of readdirSync("pages").filter((f) => f.endsWith(".html"))) for (const w of ["law", "concept"]) if (!readFileSync(`pages/${f}`, "utf8").includes(`{{${w}}}`)) problems.push(`${f} has lost its "${w}" notice`);
 
 if (problems.length) {
   console.error(problems.map((p) => `✗ ${p}`).join("\n"));

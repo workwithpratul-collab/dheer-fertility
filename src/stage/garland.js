@@ -13,7 +13,7 @@ export function makeGarland(canvas, base) {
   const got = {};
   const load = (/** @type {string} */ k) => (got[k] ??= Promise.all([0, 1].map(async (on) => {
     const im = new Image();
-    im.src = `${base}flowers-${on}-${k}.webp`;
+    im.src = `${base}wall-${on}-${k}.webp`;
     await im.decode();
     return im;
   })));

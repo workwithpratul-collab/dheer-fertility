@@ -1,48 +1,95 @@
 <!doctype html>
 <html lang="%lang%">
   <head>
-<!-- part head -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#153930" />
     <title>{{t.home}}</title>
     <meta name="description" content="{{d.home}}" />
+    <link rel="icon" href="%up%icon.svg" type="image/svg+xml" />
+    <link vite-ignore rel="alternate" hreflang="%otherlang%" href="%other%" />
+    <link rel="preload" as="image" href="%up%art/couple-p.webp" media="(max-aspect-ratio: 1/1)" />
+    <link rel="preload" as="image" href="%up%art/couple-d.webp" media="(min-aspect-ratio: 1/1)" />
+    <link rel="stylesheet" href="/src/styles/home.css" />
+    <meta property="og:title" content="{{og.h}}" />
+    <meta property="og:description" content="{{og.p}}" />
+    <meta property="og:image" content="https://workwithpratul-collab.github.io/dheer-fertility/art/share.jpg" />
+    <meta property="og:type" content="website" />
+    <script>
+      // things may only hide before they appear if this script is there to bring them back
+      document.documentElement.classList.add("js");
+      try {
+        if (!sessionStorage.getItem("dheer.met") && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("meet");
+        sessionStorage.setItem("dheer.met", "1");
+      } catch {}
+    </script>
     <script type="module" src="/src/home.js"></script>
   </head>
-  <body class="home" data-up="%up%">
-<!-- part top -->
-    <nav class="strip" id="strip" aria-label="{{g.h}}">
-<!-- list strip -->
-    </nav>
+  <body data-up="%up%">
+    <div class="veil" id="veil" aria-hidden="true"><i></i><i></i></div>
+    <a class="skip" href="#main">{{skip}}</a>
+    <header class="top" id="top">
+      <a class="name" href="%home%"><svg viewBox="0 0 44 28" aria-hidden="true"><circle cx="15" cy="14" r="12" fill="#eda221"/><circle cx="29" cy="14" r="12" fill="#fff" fill-opacity=".82"/></svg><span>{{name}}</span></a>
+      <nav id="menu" aria-label="{{menu}}">
+        <a href="#clinic">{{n.about}}</a><a href="#treatments">{{n.treat}}</a><a href="#journey">{{n.way}}</a><a href="#costs">{{n.cost}}</a><a href="#doctors">{{n.team}}</a><a href="#questions">{{n.faq}}</a>
+        <a class="lang" href="%other%" hreflang="%otherlang%" lang="%otherlang%">{{lang}}</a>
+      </nav>
+      <a class="btn small" href="#book"><span>{{n.book}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" data-open="{{menu}}" data-close="{{close}}"><i></i><i></i><span class="hide">{{menu}}</span></button>
+    </header>
     <main id="main">
-      <section class="view swing" id="pick" aria-labelledby="h1">
-        <picture class="back" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="%up%art/swing-p.webp" /><img src="%up%art/swing-d.webp" alt="" width="2560" height="1440" fetchpriority="high" /></picture>
-        <div class="hung">
-          <h1 id="h1">{{h1}} <span class="tag">{{tag}}</span></h1>
-          <h2 id="ask-h" tabindex="-1" data-one="{{g.h}}" data-two="{{g2.h}}">{{g.h}}</h2>
-          <p id="ask-p" data-one="{{g.p}}" data-two="{{g2.p}}">{{g.p}}</p>
-          <div class="tags" id="tags" role="group" aria-labelledby="ask-h">
-<!-- list tags -->
-          </div>
-          <p class="acts"><button type="button" class="go" id="see" data-one="{{g.see}}" data-two="{{g2.go}}">{{g.see}}</button> <button type="button" class="quiet" id="share">{{g.ask}}</button></p>
-          <p class="err" id="e-pick" role="status"></p>
+      <section class="hero" id="hero">
+        <div class="shot"><picture><source media="(max-aspect-ratio: 1/1)" srcset="%up%art/couple-p.webp" /><img src="%up%art/couple-d.webp" alt="" width="1672" height="941" fetchpriority="high" /></picture></div>
+        <div class="say">
+          <h1 class="rise">{{h.1}}</h1>
+          <p class="lead up">{{h.p}}</p>
+          <p class="acts up"><a class="btn gold" href="#book"><span>{{n.book}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a> <a class="btn line" href="#book" data-how="wa"><span>{{n.wa}}</span></a></p>
+          <p class="tag up">{{tag}}</p>
         </div>
       </section>
-      <section class="view swing" id="both" aria-labelledby="h-both">
-        <picture class="back" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="%up%art/swing-p.webp" /><img src="%up%art/swing-d.webp" alt="" loading="lazy" width="2560" height="1440" /></picture>
-        <div class="hung"><p class="kin">{{j.h}}</p><h2 id="h-both" tabindex="-1"></h2><p id="both-one" class="also"></p>
-          <p class="acts"><a class="go" id="begin" href="#chance">{{j.go}}</a> <button type="button" class="quiet" id="back">{{j.send}}</button></p></div>
+
+      <section class="facts" aria-label="{{x.h}}">
+        <ul>
+<!-- list facts -->
+        </ul>
       </section>
-      <section class="view wall" id="chance" aria-labelledby="h-chance">
-        <div class="head"><h2 id="h-chance" tabindex="-1">{{c.h}}</h2><p>{{c.p}}</p></div>
+
+      <section class="clinic pad" id="clinic" aria-labelledby="h-clinic">
+        <div class="pic"><div class="open"><img src="%up%art/talk.webp" alt="" loading="lazy" width="1536" height="1024" /></div>
+          <a class="round" href="#book" aria-label="{{n.book}}"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0" /></defs><text><textPath href="#ring" textLength="452" lengthAdjust="spacingAndGlyphs">{{n.round}}</textPath></text></svg><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a></div>
+        <div class="txt"><h2 class="rise" id="h-clinic">{{a.1}}</h2><p class="up">{{a.1.p}}</p>
+          <ul class="ticks up"><li>{{a.v1}}</li><li>{{a.v2}}</li><li>{{a.v3}}</li></ul></div>
+      </section>
+
+      <section class="treat pad" id="treatments" aria-labelledby="h-treat">
+        <div class="two"><h2 class="rise" id="h-treat">{{r.h}}</h2><p class="up">{{r.p}}</p></div>
+        <ul class="cards">
+<!-- list cards -->
+        </ul>
+      </section>
+
+      <section class="way" id="journey" aria-labelledby="h-way">
+        <div class="stage"><canvas id="cell" aria-hidden="true"></canvas></div>
+        <div class="walk"><div class="intro"><h2 class="rise" id="h-way">{{w.h}}</h2><p class="up">{{w.p}}</p></div>
+          <ol>
+<!-- list steps -->
+          </ol></div>
+      </section>
+
+      <section class="chance pad" id="chances" aria-labelledby="h-chance">
+        <div class="two"><h2 class="rise" id="h-chance">{{c.h}}</h2><p class="up">{{c.p}}</p></div>
         <div class="garland"><canvas id="flowers" aria-hidden="true"></canvas></div>
-        <div class="foot"><p class="out" id="out" aria-live="polite"></p>
-          <div class="row" role="group" aria-label="{{c.age}}"><span>{{c.age}}</span>
+        <div class="read"><p class="out" aria-live="polite"><b id="out">35</b> <span>{{c.out}}</span></p>
+          <div class="ages" role="group" aria-label="{{c.age}}"><span>{{c.age}}</span>
 <!-- list ages -->
-          </div>
-          <p class="small">{{c.src}} <a href="https://www.hfea.gov.uk/about-us/publications/research-and-data/fertility-treatment-2022-preliminary-trends-and-figures/">{{c.link}}</a></p></div>
-        <p class="nextp"><a class="next" href="#cost"></a></p>
+          </div></div>
+        <p class="src">{{c.src}} <a href="https://www.hfea.gov.uk/about-us/publications/research-and-data/fertility-treatment-2022-preliminary-trends-and-figures/">{{c.link}}</a></p>
       </section>
-      <section class="view wall" id="cost" aria-labelledby="h-cost">
-        <div class="head"><h2 id="h-cost" tabindex="-1">{{k.h}}</h2><p>{{k.p}}</p></div>
-        <form class="bill" id="bill">
+
+      <section class="cost pad" id="costs" aria-labelledby="h-cost">
+        <div class="txt"><h2 class="rise" id="h-cost">{{k.h}}</h2><p class="up">{{k.p}}</p><p class="up">{{k.stop}}</p><p class="src up">{{k.note}}</p></div>
+        <form class="bill up" id="bill">
           <fieldset><legend>{{k.all}}</legend><ul>
 <!-- list always -->
           </ul></fieldset>
@@ -51,69 +98,67 @@
           </ul></fieldset>
           <p class="total" aria-live="polite"><span>{{k.sum}}</span> <b id="sum"></b></p>
         </form>
-        <p class="small mid">{{k.note}} <a href="%home%costs/">{{k.see}}</a></p>
-        <p class="nextp"><a class="next" href="#mix"></a></p>
       </section>
-      <section class="view lab" id="mix" aria-labelledby="h-mix">
-        <div class="scene"><picture class="still" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="%up%lab/tube-p.webp" /><img src="%up%lab/tube-d.webp" alt="" loading="lazy" width="1920" height="1080" /></picture><canvas id="lab" aria-hidden="true"></canvas></div>
-        <div class="card"><div class="own"><h2 id="h-mix" tabindex="-1">{{m.h}}</h2><p>{{m.p}}</p><div class="marks" role="group" aria-label="{{m.p}}"><!-- list marks --></div></div>
-          <div class="say" id="say" aria-live="polite"><p class="of"></p><h3></h3><p class="it"></p><p class="two">{{l.two}}</p></div>
-          <div class="do"><p class="acts"><button type="button" class="go" id="on">{{l.next}}</button><button type="button" class="quiet" id="wrong">{{l.wrong}}</button></p>
-          <p class="small">{{m.why}} <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5010816">{{m.link}}</a></p>
-          <p class="nextp"><a class="next" href="#us"></a></p></div></div>
+
+      <section class="mix" aria-labelledby="h-mix">
+        <div class="bg"><img src="%up%art/lab.webp" alt="" loading="lazy" width="1536" height="1024" /></div>
+        <div class="card"><h2 class="rise" id="h-mix">{{m.h}}</h2><p class="up">{{m.p}}</p>
+          <ol>
+<!-- list places -->
+          </ol></div>
       </section>
-      <section class="view wall" id="us" aria-labelledby="h-us">
-        <div class="head"><h2 id="h-us" tabindex="-1">{{f.h}}</h2><p>{{f.p}}</p></div>
-        <div class="venn">
-          <div class="hers"><h3>{{f.her}}</h3><ul><li>{{f.w1}}</li><li>{{f.w2}}</li></ul></div>
-          <div class="ours"><h3>{{f.two}}</h3><ul><li>{{f.b1}}</li><li>{{f.b2}}</li></ul></div>
-          <div class="his"><h3>{{f.him}}</h3><ul><li>{{f.m1}}</li><li>{{f.m2}}</li></ul></div>
+
+      <section class="team pad" id="doctors" aria-labelledby="h-team">
+        <div class="two"><h2 class="rise" id="h-team">{{e.h}}</h2><p class="up">{{e.p}}</p></div>
+        <ul class="faces">
+<!-- list faces -->
+        </ul>
+      </section>
+
+      <section class="pair pad" id="together" aria-labelledby="h-pair">
+        <div class="two"><h2 class="rise" id="h-pair">{{g.h}}</h2><p class="up">{{g.p}}</p></div>
+        <div class="sides">
+          <div class="side" role="group" aria-labelledby="g-a"><h3 id="g-a">{{g.a}}</h3>
+<!-- list worries -->
+          </div>
+          <div class="sheet" aria-live="polite"><h3>{{g.c}}</h3><p class="none">{{g.none}}</p><ul id="joined"></ul></div>
+          <div class="side" role="group" aria-labelledby="g-b"><h3 id="g-b">{{g.b}}</h3>
+<!-- list worries -->
+          </div>
         </div>
-        <p class="mid say-it">{{f.fam}}</p>
-        <p class="nextp"><a class="next" href="#days"></a></p>
       </section>
-      <section class="view wall" id="days" aria-labelledby="h-days">
-        <div class="head"><h2 id="h-days" tabindex="-1">{{d.h}}</h2><p>{{d.p}}</p></div>
-        <div class="diary"><p class="from"><label for="from">{{d.from}}</label> <input type="date" id="from" /></p><div class="cal" id="cal" role="group" aria-label="{{d.tap}}"></div><p class="told" id="told" aria-live="polite">{{d.tap}}</p></div>
-        <p class="small mid">{{d.note}}</p>
-        <p class="nextp"><a class="next" href="#know"></a></p>
-      </section>
-      <section class="view wall" id="know" aria-labelledby="h-know">
-        <div class="head"><h2 id="h-know" tabindex="-1">{{p.h}}</h2><p>{{p.p}}</p></div>
-        <div class="phone"><div class="row" role="group" aria-label="{{p.p}}"><button type="button" data-shy="1" aria-pressed="true">{{p.shut}}</button><button type="button" data-shy="0" aria-pressed="false">{{p.open}}</button></div>
-          <div class="screen" id="phone" aria-live="polite"><p class="note open" hidden><b>{{p.o.t}}</b> <time>{{p.now}}</time><span>{{p.o.m}}</span></p><p class="note shut"><b>{{p.s.t}}</b> <time>{{p.now}}</time><span>{{p.s.m}}</span></p></div></div>
-        <ul class="vows"><li>{{p.1}}</li><li>{{p.2}}</li><li>{{p.3}}</li></ul>
-        <p class="nextp"><a class="next" href="#sheet"></a></p>
-      </section>
-      <section class="view wall" id="sheet" aria-labelledby="h-sheet">
-        <div class="head"><h2 id="h-sheet" tabindex="-1">{{o.h}}</h2><p>{{o.p}}</p></div>
-        <div class="paper" id="paper"><p class="stamp">{{name}} <span class="tag">{{tag}}</span></p>
-          <div><h3>{{o.bring}}</h3><ul><li>{{o.b1}}</li><li>{{o.b2}}</li><li>{{o.b3}}</li></ul></div>
-          <div><h3>{{o.ask}}</h3><ul id="toask"></ul></div>
-          <div><h3>{{o.tests}}</h3><ul><li>{{f.b2}}</li><li>{{f.w1}}</li><li>{{f.w2}}</li><li>{{f.m1}}</li></ul></div>
-          <div><h3>{{o.cost}}</h3><p id="papersum"></p><h3>{{o.law}}</h3><p>{{o.law.t}} <a href="https://future.indiankanoon.org/doc/199591761/">{{o.law.l}}</a></p></div>
+
+      <section class="ask pad" id="questions" aria-labelledby="h-ask">
+        <h2 class="rise" id="h-ask">{{q.h}}</h2>
+        <div class="list">
+<!-- list asks -->
         </div>
-        <p class="acts mid"><a class="go" href="#book">{{n.book}}</a> <button type="button" class="quiet" id="sheet-wa">{{o.wa}}</button> <button type="button" class="quiet" id="sheet-print">{{o.print}}</button></p>
       </section>
-      <section class="view wall" id="book" aria-labelledby="h-book">
-        <div class="head"><h2 id="h-book" tabindex="-1">{{a.h}}</h2><p>{{a.p}}</p></div>
-        <form class="paper form" id="form" novalidate>
-          <fieldset class="pills"><legend>{{a.day}}</legend><div class="row" id="dayrow"></div></fieldset>
-          <fieldset class="pills"><legend>{{a.time}}</legend><div class="row">
+
+      <section class="book" id="book" aria-labelledby="h-book">
+        <div class="shot"><picture><source media="(max-aspect-ratio: 1/1)" srcset="%up%art/baby-p.webp" /><img src="%up%art/baby-d.webp" alt="" loading="lazy" width="1672" height="941" /></picture></div>
+        <div class="in"><h2 class="rise" id="h-book" tabindex="-1">{{f.h}}</h2><p class="up">{{f.p}}</p>
+          <form id="form" novalidate>
+            <fieldset><legend>{{f.day}}</legend><div class="row" id="days"></div></fieldset>
+            <fieldset><legend>{{f.time}}</legend><div class="row">
 <!-- list slots -->
-          </div></fieldset>
-          <fieldset class="pills"><legend>{{a.how}}</legend><div class="row"><label><input type="radio" name="how" value="wa" checked /><span>{{a.wa}}</span></label><label><input type="radio" name="how" value="call" /><span>{{a.call}}</span></label></div></fieldset>
-          <fieldset class="pills" id="when" hidden><legend>{{a.when}}</legend><div class="row">
-<!-- list safe -->
-          </div></fieldset>
-          <div class="fld"><label for="num">{{a.num}}</label><input id="num" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="e-num priv" /><p class="err" id="e-num"></p><p class="small" id="priv">{{a.priv}}</p></div>
-          <div class="fld"><label for="q">{{a.q}}</label><textarea id="q" rows="2" maxlength="600"></textarea></div>
-          <p class="fee">{{v.fee}}</p><button class="go">{{a.send}}</button>
-        </form>
-        <div class="paper sent" id="sent" hidden><h3 tabindex="-1">{{a.ok}}</h3><p></p><a class="go" href="%home%desk/">{{a.see}}</a></div>
+            </div></fieldset>
+            <fieldset><legend>{{f.how}}</legend><div class="row"><label><input type="radio" name="how" value="wa" checked /><span>{{f.wa}}</span></label><label><input type="radio" name="how" value="call" /><span>{{f.call}}</span></label></div></fieldset>
+            <div class="fld"><label for="num">{{f.num}}</label><input id="num" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="e-num priv" /><p class="err" id="e-num"></p><p class="src" id="priv">{{f.priv}}</p></div>
+            <button class="btn gold"><span>{{f.send}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></button>
+          </form>
+          <div class="sent" id="sent" hidden><h3 tabindex="-1">{{f.ok}}</h3><p></p><button type="button" class="btn line" id="again"><span>{{f.again}}</span></button></div>
+        </div>
       </section>
     </main>
-<!-- part end -->
-    <dialog id="send" aria-labelledby="h-send"><button type="button" class="x" aria-label="{{close}}"></button><h2 id="h-send">{{s.h}}</h2><p>{{s.p}}</p><p class="small">{{s.keep}}</p><p class="acts"><a class="go" id="send-wa" target="_blank" rel="noopener">{{s.wa}}</a> <button type="button" class="quiet" id="send-copy" data-done="{{s.done}}">{{s.copy}}</button></p><p><button type="button" class="linky" id="send-alone">{{s.alone}}</button></p></dialog>
+    <footer class="end">
+      <div class="cols">
+        <div><p class="name big"><svg viewBox="0 0 44 28" aria-hidden="true"><circle cx="15" cy="14" r="12" fill="#eda221"/><circle cx="29" cy="14" r="12" fill="#fff" fill-opacity=".82"/></svg><span>{{name}}</span></p><p class="tag">{{tag}}</p></div>
+        <nav aria-label="{{x.h}}"><a href="#clinic">{{n.about}}</a><a href="#treatments">{{n.treat}}</a><a href="#journey">{{n.way}}</a><a href="#costs">{{n.cost}}</a><a href="#doctors">{{n.team}}</a><a href="#questions">{{n.faq}}</a></nav>
+        <address><b>{{x.c}}</b><span>{{b.2.t}}</span><span>{{b.3.t}}</span><span>{{b.1.t}}</span><span>{{x.sun}}</span></address>
+      </div>
+      <p class="lawful">{{law}}</p>
+      <p>{{concept}} {{x.reg}}</p>
+    </footer>
   </body>
 </html>

@@ -1,11 +1,9 @@
 # Design
-
-**Idea.** Two people, one page. Each picks what worries them, alone. The site joins the two without saying who picked what.
-
-- **Place.** One blue lime-washed wall in morning sun. A swing for two hangs in front of it, with two cushions, two glasses of tea and a shawl. Nobody is in the picture, because the two who matter are reading.
-- **Colours.** Wall blue, ink `#0e2438`, marigold `#f7a823` for one person and indigo `#26407a` for the other. Two overlapping dots mean both of you.
-- **Letters.** Tiro Devanagari Hindi for headlines, in both scripts. Hind for everything else.
-- **A hundred flowers.** Marigold where there was a birth, white jasmine where there was not. Two renders of the same strings, and each flower is cut from one or the other (`src/stage/garland.js`).
-- **The lab.** The couple's own label is printed on tubes, dishes and doors by `src/stage/lab.js`.
-- **Pictures.** All made in Blender: `tools/clinic/blue.py`. `python3 tools/art.py <renders>` turns them into `public/`.
-- **Movement.** Only as an answer to a tap. With reduced motion everything is instant.
+- **Idea:** a full clinic site anybody can understand by scrolling. Nothing important waits behind a tap.
+- **Motif:** two circles, one for each partner. They are the logo, they meet and open the first picture, they become one cell in the journey, and every treatment picture starts as a circle.
+- **Colour:** peacock green `#153930` and marigold `#eda221`, both taken from the photographs, with white and pale green `#eaf1ec`.
+- **Letters:** Eczar for headings, Hind for text. Both have English and Hindi.
+- **Movement:** words rise, photographs open from a circle, cards and buttons fill from where the hand is, the header steps aside. No sound, no scroll film. With reduced motion the page is simply there.
+- **The cell:** drawn live in `src/stage/cell.js`. Each step of the journey is one entry in `LOOKS`.
+- **Pictures:** photographs made with an image generator by Pratul, cropped into `public/art`. The footer says the people are generated. The flower wall is a Blender picture recoloured to the same green.
+- `later/` holds the earlier home page and the old inner pages. They are not published.
