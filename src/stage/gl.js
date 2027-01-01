@@ -24,10 +24,12 @@ export function loop(canvas, draw, size) {
   const wake = () => {
     if (on && ready && !raf) raf = requestAnimationFrame(frame);
   };
-  new ResizeObserver(() => {
+  // one frame later, so the browser never has to measure twice
+  new ResizeObserver(() => requestAnimationFrame(() => {
     size(scale);
+    if (ready && !raf) draw(performance.now());
     wake();
-  }).observe(canvas);
+  })).observe(canvas);
   return {
     wake,
     /** The stage says when this picture can be seen. @param {boolean} is */

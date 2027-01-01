@@ -64,7 +64,7 @@ export function makeGarland(canvas, base) {
     canvas.style.width = `${w}px`;
     canvas.style.height = `${w / a}px`;
   }
-  new ResizeObserver(size).observe(holder);
+  new ResizeObserver(() => requestAnimationFrame(size)).observe(holder);
   return {
     /** @param {number[]} which */
     show(which) {

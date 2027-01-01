@@ -12,7 +12,7 @@
 | One total for a cycle, extras apart | Two different totals on one page looked like a trick |
 | Eggs and transfers can fall on a Sunday | The body decides. Hiding it would surprise people later |
 | The legal age limits are stated | A couple outside them should learn it before paying for a visit |
-| Doctors are empty places, not invented people | A made-up doctor is a lie on a medical site |
-| No baby pictures, no promise of success | It hurts those it does not work for, and the law does not allow claims |
+| Doctor pictures are labelled as sample profiles, with no invented names | A made-up doctor is a lie on a medical site |
+| No promise of success | The law does not allow claims, and it hurts those it does not work for |
 | Leave is quiet but always there | Some people read this where they can be seen |
 - 1 Jan 2027: the one-screen home page with six worries was rejected: it hid everything behind taps. Replaced by a full scrolling home page with people in it. Inner pages wait until the home page is approved.

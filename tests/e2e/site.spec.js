@@ -39,7 +39,7 @@ for (const p of ["", "hi/"]) {
     }
     for (const [w, h] of [[320, 640], [768, 1024], [1024, 640], [1920, 1080]]) {
       await page.setViewportSize({ width: w, height: h });
-      expect(await wide(page), String(w)).toBeLessThanOrEqual(1);
+      await expect.poll(() => wide(page), { message: String(w) }).toBeLessThanOrEqual(0);
     }
     expect(bad).toEqual([]);
   });
