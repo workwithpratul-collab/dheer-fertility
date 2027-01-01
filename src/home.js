@@ -47,7 +47,8 @@ const way = need("#journey"), steps = $$("[data-step]");
 let cell = /** @type {ReturnType<typeof makeCell>} */ (null);
 seen(way, () => {
   cell = makeCell(need("#cell"));
-  if (!cell) way.classList.add("flat");
+  if (!cell) return void way.classList.add("flat");
+  cell.to(steps.findIndex((s) => s.classList.contains("now")));
 }, "60% 0px 60% 0px");
 const middle = new IntersectionObserver((L) => L.forEach((x) => {
   if (!x.isIntersecting) return;

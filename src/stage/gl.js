@@ -2,17 +2,29 @@ export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 /** Draws only while the picture is on the screen, and asks for fewer pixels when the phone falls behind.
  * @param {HTMLCanvasElement} canvas @param {(ms:number)=>void} draw @param {(scale:number)=>void} size */
 export function loop(canvas, draw, size) {
-  let on = false, ready = false, raf = 0, last = 0, slow = 0, scale = 1;
+  let on = false, ready = false, raf = 0, last = 0, scale = 1, n = 0, sum = 0, before = 0, done = false;
+  /** Fewer pixels, but only where that really makes it faster. Some browsers hold every 3D picture at 30 a second, and then a blurred one is no gain. @param {number} avg */
+  const judge = (avg) => {
+    n = sum = 0;
+    if (before && avg > before * 0.85) {
+      scale = Math.min(1, scale / 0.75);
+      done = true;
+    } else if (avg > 26 && scale > 0.5) {
+      before = avg;
+      scale *= 0.75;
+    } else {
+      done = true;
+      return;
+    }
+    size(scale);
+  };
   const frame = (/** @type {number} */ ms) => {
     raf = 0;
     const gap = ms - last;
     last = ms;
-    if (gap > 34 && gap < 400) slow++;
-    else slow = Math.max(0, slow - 0.5);
-    if (slow > 24 && scale > 0.5 && !fixed) {
-      scale *= 0.8;
-      slow = 0;
-      size(scale);
+    if (gap < 400 && !done && !fixed) {
+      sum += gap;
+      if (++n === 40) judge(sum / n);
     }
     draw(ms);
     if (!on || still) return;

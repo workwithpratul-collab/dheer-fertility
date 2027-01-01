@@ -37,7 +37,7 @@ void main(){
     c += A*max(dot(n,B)*.7+.3,0.)*.38 + mix(vec3(1.,.95,.86),vec3(1.,.74,.32),warm)*(f*.62+sss*.16);
     c += pow(max(dot(reflect(rd,n),L),0.),38.)*.42;
     float crease = clamp(map(p+n*.12)/.12,0.,1.); c *= mix(.5,1.,crease);
-    col = mix(c, back, smoothstep(4.6,6.4,t)*.4);
+    c = mix(c, back, smoothstep(4.6,6.4,t)*.4); col = mix(col, c, smoothstep(.0,.2,dot(nor(p),-rd)));
   }
   if(ZA > .01){ // the clear shell around the egg
     float b = dot(ro,rd), q = b*b-(dot(ro,ro)-Z*Z), edge = sqrt(max(dot(ro,ro)-b*b,0.))/Z;
